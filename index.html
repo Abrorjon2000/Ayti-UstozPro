@@ -1,0 +1,1937 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚀 Kod Dunyosi — Dasturlash Maktabi</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&family=Share+Tech+Mono&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --sidebar-w:280px; --accent:#ff6b35; --bg:#0f0f1a; --text:#fff; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;overflow-x:hidden;}
+  #sidebar{width:var(--sidebar-w);min-height:100vh;background:linear-gradient(180deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);border-right:2px solid rgba(255,107,53,0.3);display:flex;flex-direction:column;position:fixed;left:0;top:0;z-index:100;overflow-y:auto;box-shadow:4px 0 30px rgba(0,0,0,0.5);}
+  #sidebar-header{padding:24px 20px 16px;background:linear-gradient(135deg,#ff6b35,#f7931e);text-align:center;position:relative;overflow:hidden;}
+  #sidebar-header::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,0.1) 0%,transparent 60%);animation:shimmer 3s ease-in-out infinite;}
+  @keyframes shimmer{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.1) rotate(5deg)}}
+  #sidebar-header h1{font-family:'Fredoka One',sans-serif;font-size:22px;color:white;text-shadow:2px 2px 4px rgba(0,0,0,0.3);position:relative;}
+  #sidebar-header p{font-size:11px;color:rgba(255,255,255,0.85);margin-top:4px;position:relative;}
+  .month-label{padding:10px 20px 6px;font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:rgba(255,107,53,0.7);border-top:1px solid rgba(255,107,53,0.15);margin-top:8px;}
+  .lesson-btn{display:flex;align-items:center;gap:10px;width:100%;padding:10px 20px;background:transparent;border:none;color:rgba(255,255,255,0.7);cursor:pointer;font-family:'Nunito',sans-serif;font-size:13px;font-weight:600;text-align:left;transition:all 0.2s ease;border-left:3px solid transparent;position:relative;}
+  .lesson-btn:hover{background:rgba(255,107,53,0.12);color:white;border-left-color:rgba(255,107,53,0.5);}
+  .lesson-btn.active{background:rgba(255,107,53,0.2);color:white;border-left-color:#ff6b35;}
+  .lesson-btn .num{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0;transition:all 0.2s;}
+  .lesson-btn.active .num{background:#ff6b35;color:white;box-shadow:0 0 10px rgba(255,107,53,0.5);}
+  .lesson-btn.done .num{background:#27ae60;color:white;}
+  .lesson-btn .icon{font-size:16px;}
+  .progress-bar-wrap{padding:16px 20px;border-top:1px solid rgba(255,255,255,0.07);margin-top:auto;}
+  .progress-bar-wrap p{font-size:11px;color:rgba(255,255,255,0.5);margin-bottom:6px;}
+  .progress-bar{height:6px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden;}
+  .progress-fill{height:100%;background:linear-gradient(90deg,#ff6b35,#f7931e);border-radius:3px;transition:width 0.5s ease;}
+  #main{margin-left:var(--sidebar-w);flex:1;min-height:100vh;transition:background 0.6s ease;position:relative;}
+  .lesson-page{display:none;min-height:100vh;flex-direction:column;}
+  .lesson-page.active{display:flex;}
+  .lesson-hero{padding:40px 40px 30px;position:relative;overflow:hidden;}
+  .lesson-hero-badge{display:inline-block;padding:4px 14px;border-radius:20px;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;}
+  .lesson-hero h2{font-size:36px;font-weight:900;line-height:1.2;margin-bottom:8px;}
+  .lesson-hero p.subtitle{font-size:15px;opacity:0.7;max-width:600px;line-height:1.6;}
+  .lesson-body{padding:0 40px 40px;display:flex;flex-direction:column;gap:32px;}
+  .theory-card{border-radius:20px;padding:30px;position:relative;overflow:hidden;}
+  .theory-card h3{font-size:18px;font-weight:900;margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+  .theory-card p,.theory-card li{font-size:15px;line-height:1.8;margin-bottom:10px;}
+  .theory-card ul{padding-left:20px;}
+  .theory-card .analogy-box{border-radius:12px;padding:16px 20px;margin:16px 0;font-size:14px;line-height:1.7;font-weight:600;}
+  .code-snippet{background:rgba(0,0,0,0.4);border-radius:10px;padding:14px 18px;font-family:'Share Tech Mono',monospace;font-size:13px;line-height:1.8;margin:12px 0;border-left:3px solid var(--accent);overflow-x:auto;white-space:pre;}
+  .lab-section{border-radius:20px;overflow:hidden;}
+  .lab-header{padding:16px 24px;font-weight:900;font-size:16px;display:flex;align-items:center;gap:10px;}
+  .lab-body{display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:300px;}
+  .lab-editor{display:flex;flex-direction:column;border-right:2px solid rgba(255,255,255,0.08);}
+  .lab-editor-header{padding:10px 16px;font-size:12px;font-weight:700;letter-spacing:1px;opacity:0.6;border-bottom:1px solid rgba(255,255,255,0.06);}
+  .lab-editor textarea{flex:1;background:rgba(0,0,0,0.5);border:none;outline:none;color:#e8f4fd;font-family:'Share Tech Mono',monospace;font-size:13px;line-height:1.7;padding:16px;resize:none;min-height:260px;}
+  .lab-preview{display:flex;flex-direction:column;}
+  .lab-preview-header{padding:10px 16px;font-size:12px;font-weight:700;letter-spacing:1px;opacity:0.6;border-bottom:1px solid rgba(255,255,255,0.06);}
+  .lab-preview iframe{flex:1;border:none;background:white;width:100%;min-height:260px;}
+  .lab-run-btn{padding:10px 24px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:900;border:none;border-radius:0 0 0 20px;cursor:pointer;transition:all 0.2s;letter-spacing:1px;}
+  .lab-run-btn:hover{transform:scale(1.03);filter:brightness(1.1);}
+  .task-card{border-radius:20px;padding:28px;}
+  .task-card h3{font-size:18px;font-weight:900;margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+  .task-card p{font-size:15px;line-height:1.7;margin-bottom:14px;}
+  .task-steps{list-style:none;padding:0;}
+  .task-steps li{padding:8px 0 8px 32px;position:relative;font-size:14px;line-height:1.6;border-bottom:1px solid rgba(255,255,255,0.05);}
+  .task-steps li::before{content:attr(data-step);position:absolute;left:0;width:22px;height:22px;border-radius:50%;background:var(--accent);color:white;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;top:8px;}
+  .reward-zone{margin-top:20px;padding:16px 20px;border-radius:12px;text-align:center;font-size:15px;font-weight:800;}
+  .complete-btn{display:block;margin:20px auto 0;padding:12px 36px;border-radius:50px;border:none;font-family:'Nunito',sans-serif;font-size:16px;font-weight:900;cursor:pointer;transition:all 0.3s;letter-spacing:1px;}
+  .complete-btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,0.3);}
+  .stars-display{font-size:28px;letter-spacing:4px;margin-bottom:6px;}
+  .celebration{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:9999;align-items:center;justify-content:center;flex-direction:column;gap:20px;}
+  .celebration.show{display:flex;}
+  .celebration-box{background:linear-gradient(135deg,#1a1a2e,#16213e);border-radius:24px;padding:50px 60px;text-align:center;border:2px solid rgba(255,107,53,0.4);box-shadow:0 30px 80px rgba(0,0,0,0.5);position:relative;overflow:hidden;max-width:500px;width:90%;}
+  .celebration-box h2{font-size:32px;margin-bottom:10px;}
+  .celebration-box p{font-size:16px;opacity:0.8;margin-bottom:20px;}
+  .confetti-wrap{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden;}
+  .confetti-piece{position:absolute;width:10px;height:10px;border-radius:2px;animation:fall 2s ease-in forwards;}
+  @keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(400px) rotate(720deg);opacity:0;}}
+  .lesson-nav{display:flex;gap:12px;padding:0 40px 40px;}
+  .nav-btn{padding:12px 28px;border-radius:50px;border:none;font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;cursor:pointer;transition:all 0.2s;}
+  .nav-btn:hover{transform:translateY(-2px);}
+  .nav-prev{background:rgba(255,255,255,0.1);color:white;}
+  .nav-next{background:#ff6b35;color:white;}
+</style>
+</head>
+<body>
+
+<nav id="sidebar">
+  <div id="sidebar-header">
+    <h1>🚀 Kod Dunyosi</h1>
+    <p>14 Darslik Dasturlash Kursi</p>
+  </div>
+  <div class="month-label">1-OY: HTML &amp; CSS</div>
+  <button class="lesson-btn active" onclick="showLesson(1)" id="lb1"><span class="num">1</span><span class="icon">💀</span> Saytning Bosh Suyagi</button>
+  <button class="lesson-btn" onclick="showLesson(2)" id="lb2"><span class="num">2</span><span class="icon">📰</span> Gazeta Sarlavhalari</button>
+  <button class="lesson-btn" onclick="showLesson(3)" id="lb3"><span class="num">3</span><span class="icon">👁️</span> Saytning Ko'zlari</button>
+  <button class="lesson-btn" onclick="showLesson(4)" id="lb4"><span class="num">4</span><span class="icon">🌉</span> Sehrli Ko'priklar</button>
+  <button class="lesson-btn" onclick="showLesson(5)" id="lb5"><span class="num">5</span><span class="icon">👗</span> Virtual Kiyimlar</button>
+  <div class="month-label">2-OY: JAVASCRIPT</div>
+  <button class="lesson-btn" onclick="showLesson(6)" id="lb6"><span class="num">6</span><span class="icon">🔔</span> Ekrandagi Qo'ng'iroq</button>
+  <button class="lesson-btn" onclick="showLesson(7)" id="lb7"><span class="num">7</span><span class="icon">📦</span> Sehrgarning Qutilari</button>
+  <button class="lesson-btn" onclick="showLesson(8)" id="lb8"><span class="num">8</span><span class="icon">🚦</span> Svetofor Qoidasi</button>
+  <button class="lesson-btn" onclick="showLesson(9)" id="lb9"><span class="num">9</span><span class="icon">🦎</span> Xameleon O'yini</button>
+  <button class="lesson-btn" onclick="showLesson(10)" id="lb10"><span class="num">10</span><span class="icon">🧮</span> Raqamli Yordamchi</button>
+  <div class="month-label">3-OY: INTERNETGA</div>
+  <button class="lesson-btn" onclick="showLesson(11)" id="lb11"><span class="num">11</span><span class="icon">📐</span> Me'mor Chizmasi</button>
+  <button class="lesson-btn" onclick="showLesson(12)" id="lb12"><span class="num">12</span><span class="icon">🏰</span> Saroy Qurish</button>
+  <button class="lesson-btn" onclick="showLesson(13)" id="lb13"><span class="num">13</span><span class="icon">🛸</span> Koinotga Uchish</button>
+  <button class="lesson-btn" onclick="showLesson(14)" id="lb14"><span class="num">14</span><span class="icon">⭐</span> Yulduzli Lahza</button>
+  <div class="progress-bar-wrap">
+    <p>Umumiy progress: <span id="prog-pct">0%</span></p>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- DARS 1 -->
+<section class="lesson-page active" id="lesson1" style="background:linear-gradient(135deg,#1a0a00 0%,#2d1a00 50%,#1a0a00 100%);">
+  <div class="lesson-hero" style="background:linear-gradient(135deg,rgba(139,90,0,0.4),rgba(80,40,0,0.3));">
+    <div class="lesson-hero-badge" style="background:rgba(205,133,63,0.3);color:#f4a460;border:1px solid #cd853f;">⛏️ DARS 1 — MINECRAFT OLAMI</div>
+    <h2 style="font-family:'Fredoka One',sans-serif;color:#f4a460;text-shadow:3px 3px 0 rgba(0,0,0,0.5);">Saytning Bosh Suyagi va Tanasi</h2>
+    <p class="subtitle" style="color:#d2a679;">&lt;html&gt;, &lt;head&gt;, &lt;body&gt; — har bir saytning asosi</p>
+  </div>
+  <div class="lesson-body">
+    <div class="theory-card" style="background:linear-gradient(135deg,rgba(101,67,33,0.4),rgba(70,40,10,0.5));border:2px solid rgba(205,133,63,0.3);">
+      <h3 style="color:#f4a460;">⛏️ Alifbo Metodi — Minecraft Misoli</h3>
+      <p>Tasavvur qiling: siz <strong style="color:#f4a460;">Minecraft</strong>da yangi dunyo yaratasiz. Siz dunyoni yaratishdan oldin, o'yin sizga "Dunyo nomi qanday?", "Qaysi seed?" deb so'raydi. Bu — <strong style="color:#f4a460;">yuqori qismdagi ma'lumotlar</strong>. Dunyo yaratilgandan so'ng, siz tepaliklar, daraxtlar, uylar qurasiz — bu esa <strong style="color:#f4a460;">ko'rinadigan qism</strong>.</p>
+      <div class="analogy-box" style="background:rgba(205,133,63,0.15);border-left:4px solid #cd853f;color:#deb887;">
+        🧠 <strong>HAYOTIY ANALOGIYA:</strong><br>
+        HTML — bu odamning skeleti va tanasi. Har qanday sayt, xuddi inson tanasidek, ikki qismdan iborat:<br>
+        1. <strong>&lt;head&gt;</strong> — Bu boshimiz! Ko'rinmaydi, lekin miyamiz, ko'zimiz, qulog'imiz shunda.<br>
+        2. <strong>&lt;body&gt;</strong> — Bu tanabiz! Ko'z bilan ko'ramiz. Barcha matnlar, rasmlar, tugmalar — hammasi shu yerda!
+      </div>
+      <p>HTML — <strong style="color:#f4a460;">HyperText Markup Language</strong> ning qisqartmasi. Bu dasturlash tili emas! Bu oddiy <strong>belgilash tili</strong>.</p>
+      <div class="code-snippet" style="border-left-color:#cd853f;">&lt;!DOCTYPE html&gt;        ← "Men HTML hujjatman" degan e'lon
+&lt;html lang="uz"&gt;       ← Butun saytning tashqi devori
+  &lt;head&gt;               ← Ko'rinmas bosh
+    &lt;meta charset="UTF-8"&gt;    ← O'zbek harflarini tushunsin
+    &lt;title&gt;Saytim&lt;/title&gt;      ← Brauzer yorliqchasidagi nom
+  &lt;/head&gt;
+  &lt;body&gt;               ← Ko'rinadigan qism
+    &lt;h1&gt;Salom Dunyo!&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</div>
+      <ul>
+        <li><strong style="color:#cd853f;">&lt;html&gt;</strong> — Saytning tashqi devori.</li>
+        <li><strong style="color:#cd853f;">&lt;head&gt;</strong> — Ko'rinmas soha. Sayt nomi, shriftlar.</li>
+        <li><strong style="color:#cd853f;">&lt;body&gt;</strong> — Ko'rinadigan soha.</li>
+        <li><strong style="color:#cd853f;">&lt;!DOCTYPE html&gt;</strong> — Brauzerga HTML5 signali.</li>
+      </ul>
+    </div>
+    <div class="lab-section" style="border:2px solid rgba(205,133,63,0.4);">
+      <div class="lab-header" style="background:rgba(101,67,33,0.6);color:#f4a460;">🔬 Jonli Laboratoriya — O'z saytingni qur!</div>
+      <div class="lab-body">
+        <div class="lab-editor">
+          <div class="lab-editor-header" style="background:rgba(50,30,0,0.8);color:#cd853f;">📝 KODINGIZ</div>
+          <textarea id="editor1" oninput="runCode(1)" style="background:#1a0800;color:#f0c060;"><!DOCTYPE html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8">
+    <title>Mening Birinchi Saytim</title>
+    <style>
+      body { background-color:#2d4a1e; color:#ffffff; font-family:Arial,sans-serif; text-align:center; padding:30px; }
+      h1 { color:#ffd700; font-size:36px; }
+      p { font-size:18px; }
+    </style>
+  </head>
+  <body>
+    <h1>⛏️ Salom, Minecraft Olami!</h1>
+    <p>Bu mening birinchi HTML sahifam.</p>
+    <p>Men dasturlashni o'rganmoqdaman!</p>
+  </body>
+</html></textarea>
+          <button class="lab-run-btn" onclick="runCode(1)" style="background:#cd853f;color:white;">▶ KOD ISHLATISH</button>
+        </div>
+        <div class="lab-preview">
+          <div class="lab-preview-header" style="background:rgba(50,30,0,0.8);color:#cd853f;">👁️ NATIJA</div>
+          <iframe id="preview1"></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="task-card" style="background:linear-gradient(135deg,rgba(80,40,0,0.5),rgba(50,20,0,0.6));border:2px solid rgba(205,133,63,0.3);">
+      <h3 style="color:#f4a460;">🎯 Mini-Topshiriq — "Mening Uyim"</h3>
+      <p>Quyidagi topshiriqlarni bajaring:</p>
+      <ul class="task-steps">
+        <li data-step="1" style="color:#deb887;"><strong>&lt;title&gt;</strong> tegini "Mening Uyim" deb o'zgartiring</li>
+        <li data-step="2" style="color:#deb887;"><strong>&lt;h1&gt;</strong> tegini "🏠 Xush Kelibsiz Uyimga!" deb o'zgartiring</li>
+        <li data-step="3" style="color:#deb887;">Yangi <strong>&lt;p&gt;</strong> tegi qo'shing va sevimli mashg'ulotingizni yozing</li>
+        <li data-step="4" style="color:#deb887;"><strong>background-color</strong> ni <code>#1a3a5c</code> ga o'zgartiring</li>
+      </ul>
+      <div class="reward-zone" style="background:rgba(205,133,63,0.15);border:1px solid rgba(205,133,63,0.3);color:#f4a460;">
+        <div class="stars-display">⭐ ⭐ ⭐</div>
+        🏆 Topshiriqni bajarsangiz — siz birinchi HTML saytingizni yozgansiz!
+      </div>
+      <button class="complete-btn" onclick="completeLesson(1)" style="background:linear-gradient(135deg,#cd853f,#f4a460);color:white;">✅ Darsni Yakunladim! +100 XP</button>
+    </div>
+  </div>
+  <div class="lesson-nav">
+    <button class="nav-btn nav-next" onclick="showLesson(2)">2-Darsga ➜</button>
+  </div>
+</section>
+
+<!-- DARS 2 -->
+<section class="lesson-page" id="lesson2" style="background:radial-gradient(ellipse at center,#0a0a2e 0%,#000015 100%);">
+  <div class="lesson-hero" style="background:linear-gradient(135deg,rgba(0,30,80,0.5),rgba(0,10,40,0.4));">
+    <div class="lesson-hero-badge" style="background:rgba(0,150,255,0.2);color:#00b4ff;border:1px solid #0066cc;">🚀 DARS 2 — KOSMIK KEMA</div>
+    <h2 style="font-family:'Orbitron',sans-serif;color:#00b4ff;font-size:28px;text-shadow:0 0 20px rgba(0,180,255,0.5);">Gazeta Sarlavhalari</h2>
+    <p class="subtitle" style="color:#7fc8ff;">&lt;h1&gt; dan &lt;h6&gt; gacha — katta va kichik sarlavhalar dunyosi</p>
+  </div>
+  <div class="lesson-body">
+    <div class="theory-card" style="background:linear-gradient(135deg,rgba(0,20,60,0.6),rgba(0,10,40,0.7));border:2px solid rgba(0,100,255,0.3);">
+      <h3 style="color:#00b4ff;font-family:'Orbitron',sans-serif;font-size:16px;">🛸 KOSMIK NAZARIYA</h3>
+      <p>Koinotda sayyoralar turli kattalikda: Quyosh — eng katta, Pluton — eng kichik. HTML sarlavhalari ham xuddi shunday!</p>
+      <div class="analogy-box" style="background:rgba(0,80,200,0.2);border-left:4px solid #0080ff;color:#a8d8ff;">
+        🌌 <strong>GAZETA ANALOGIYASI:</strong><br>
+        Birinchi sahifadagi eng katta sarlavha — <strong>&lt;h1&gt;</strong>. Bo'lim sarlavhasi — <strong>&lt;h2&gt;</strong>. Maqola sarlavhasi — <strong>&lt;h3&gt;</strong>...<br><br>
+        🔭 <strong>KOSMIK QOIDA:</strong> Har bir sahifada FAQAT bitta &lt;h1&gt; bo'lishi kerak!
+      </div>
+      <div class="code-snippet" style="border-left-color:#0080ff;">&lt;h1&gt;Bu eng katta sarlavha — QUYOSH!&lt;/h1&gt;
+&lt;h2&gt;Bu ikkinchi daraja — YUPITER!&lt;/h2&gt;
+&lt;h3&gt;Bu uchinchi daraja — SATURN!&lt;/h3&gt;
+&lt;h4&gt;Bu to'rtinchi daraja — URAL!&lt;/h4&gt;
+&lt;h5&gt;Bu beshinchi daraja — NEPTUN!&lt;/h5&gt;
+&lt;h6&gt;Bu eng kichigi — PLUTON!&lt;/h6&gt;</div>
+      <ul>
+        <li style="color:#7fc8ff;margin:6px 0;">📡 <strong>&lt;h1&gt;</strong> — Sahifaning asosiy mavzusi. Faqat bitta!</li>
+        <li style="color:#7fc8ff;margin:6px 0;">🛰️ <strong>&lt;h2&gt;</strong> — Katta bo'limlar sarlavhasi.</li>
+        <li style="color:#7fc8ff;margin:6px 0;">🌙 <strong>&lt;h3&gt;</strong> — Kichik bo'limlar.</li>
+        <li style="color:#7fc8ff;margin:6px 0;">⭐ <strong>&lt;h4&gt;, &lt;h5&gt;, &lt;h6&gt;</strong> — Juda kichik sarlavhalar.</li>
+      </ul>
+    </div>
+    <div class="lab-section" style="border:2px solid rgba(0,100,255,0.4);">
+      <div class="lab-header" style="background:rgba(0,20,60,0.7);color:#00b4ff;font-family:'Orbitron',sans-serif;font-size:13px;">🔬 KOSMIK LABORATORIYA</div>
+      <div class="lab-body">
+        <div class="lab-editor">
+          <div class="lab-editor-header" style="background:rgba(0,10,40,0.9);color:#0080ff;">📝 KOD</div>
+          <textarea id="editor2" oninput="runCode(2)" style="background:#000820;color:#7fc8ff;"><!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Kosmik Sarlavhalar</title>
+  <style>
+    body { background:linear-gradient(to bottom,#000428,#004e92); color:white; font-family:Arial,sans-serif; padding:20px; min-height:100vh; }
+    h1 { color:#ffd700; text-align:center; }
+    h2 { color:#00ffff; }
+    h3 { color:#ff69b4; }
+    h4 { color:#98fb98; }
+    h5 { color:#ffa07a; }
+    h6 { color:#dda0dd; }
+    p  { color:#b0c4de; }
+  </style>
+</head>
+<body>
+  <h1>🚀 Koinot Haqida</h1>
+  <p>Koinot — bu cheksiz kenglik.</p>
+  <h2>⭐ Yulduzlar</h2>
+  <p>Koinotda milliardlab yulduzlar bor.</p>
+  <h3>☀️ Bizning Quyosh</h3>
+  <p>Quyosh — G tipidagi yulduz.</p>
+  <h4>🌍 Yerga ta'siri</h4>
+  <p>Quyosh issiqlik va nur beradi.</p>
+  <h5>Quyosh nuri</h5>
+  <p>Nur 8 daqiqada Yerga yetib keladi.</p>
+  <h6>Foydali ma'lumot</h6>
+  <p>Bu eng kichik sarlavha darajasi.</p>
+</body>
+</html></textarea>
+          <button class="lab-run-btn" onclick="runCode(2)" style="background:#0066cc;color:white;">▶ ISHLATISH</button>
+        </div>
+        <div class="lab-preview">
+          <div class="lab-preview-header" style="background:rgba(0,10,40,0.9);color:#0080ff;">👁️ NATIJA</div>
+          <iframe id="preview2"></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="task-card" style="background:linear-gradient(135deg,rgba(0,15,50,0.6),rgba(0,5,30,0.7));border:2px solid rgba(0,100,255,0.3);">
+      <h3 style="color:#00b4ff;font-family:'Orbitron',sans-serif;font-size:15px;">🎯 MISSIYA: "SEVIMLI FUTBOL JAMOAM"</h3>
+      <p style="color:#7fc8ff;">Sevimli futbol jamoangiz yoki musiqachingiz haqida sahifa yarating:</p>
+      <ul class="task-steps">
+        <li data-step="1" style="color:#a8d8ff;"><strong>&lt;h1&gt;</strong> ga sevimli jamoangiz nomini yozing</li>
+        <li data-step="2" style="color:#a8d8ff;"><strong>&lt;h2&gt;</strong> bilan "Yutuqlar" bo'limini yarating</li>
+        <li data-step="3" style="color:#a8d8ff;"><strong>&lt;h3&gt;</strong> bilan "Mashhur O'yinchilar" bo'limi qo'shing</li>
+        <li data-step="4" style="color:#a8d8ff;">Har bir sarlavhaning <strong>color</strong> ni o'zgartiring</li>
+      </ul>
+      <div class="reward-zone" style="background:rgba(0,50,150,0.2);border:1px solid rgba(0,100,255,0.3);color:#00b4ff;">
+        <div class="stars-display">🌟 🌟 🌟</div>
+        🏅 Sarlavha sistemasini tushundingiz — bu Google SEO ning asosi!
+      </div>
+      <button class="complete-btn" onclick="completeLesson(2)" style="background:linear-gradient(135deg,#0066cc,#00b4ff);color:white;">✅ Missiya Bajarildi! +100 XP</button>
+    </div>
+  </div>
+  <div class="lesson-nav">
+    <button class="nav-btn nav-prev" onclick="showLesson(1)">← 1-Dars</button>
+    <button class="nav-btn nav-next" onclick="showLesson(3)">3-Darsga ➜</button>
+  </div>
+</section>
+
+<!-- DARS 3 -->
+<section class="lesson-page" id="lesson3" style="background:linear-gradient(135deg,#0d0020 0%,#1a0035 50%,#0d0020 100%);">
+  <div class="lesson-hero" style="background:linear-gradient(135deg,rgba(80,0,120,0.5),rgba(40,0,80,0.4));">
+    <div class="lesson-hero-badge" style="background:rgba(138,43,226,0.2);color:#da70d6;border:1px solid #9b30ff;">🔮 DARS 3 — SEHRGARLAR OLAMI</div>
+    <h2 style="font-family:'Fredoka One',sans-serif;color:#da70d6;font-size:36px;text-shadow:0 0 30px rgba(218,112,214,0.5);">Saytning Ko'zlari</h2>
+    <p class="subtitle" style="color:#d8b4fe;">&lt;img&gt; — rasmlarni sahifaga joylash sehri</p>
+  </div>
+  <div class="lesson-body">
+    <div class="theory-card" style="background:linear-gradient(135deg,rgba(60,0,100,0.5),rgba(30,0,60,0.6));border:2px solid rgba(138,43,226,0.4);">
+      <h3 style="color:#da70d6;">🔮 Sehrli Ko'z — &lt;img&gt; Tegi</h3>
+      <p>Sehrgarning crystal shari bor — u unda hamma narsani ko'ra oladi. HTML sahifada rasmlar — bu o'sha <strong style="color:#da70d6;">ko'zlar</strong>.</p>
+      <div class="analogy-box" style="background:rgba(138,43,226,0.15);border-left:4px solid #9b30ff;color:#e8c8ff;">
+        🧙‍♀️ <strong>SEHRGAR ANALOGIYASI:</strong><br>
+        Sehrgar devorga rasm osmoqchi. Buning uchun ikki narsa kerak:<br>
+        1. <strong>Rasm qayerda?</strong> (faylning manzili — <code>src</code> atributi)<br>
+        2. <strong>Rasm ko'rinmasa nima ko'rsatilsin?</strong> (zaxira matn — <code>alt</code> atributi)
+      </div>
+      <div class="code-snippet" style="border-left-color:#9b30ff;">&lt;img src="rasm.jpg" alt="Bu mening rasmim"&gt;
+&lt;img src="rasm.jpg" alt="Kuchukcha" width="300" height="200"&gt;
+&lt;img src="https://placecats.com/300/200" alt="Mushukcha"&gt;
+&lt;img src="rasm.jpg" alt="Rasm" style="width:100%; max-width:500px;"&gt;</div>
+      <ul>
+        <li style="margin:6px 0;color:#d8b4fe;"><strong>src</strong> — rasm manzili</li>
+        <li style="margin:6px 0;color:#d8b4fe;"><strong>alt</strong> — rasm ko'rinmasa chiqadigan matn</li>
+        <li style="margin:6px 0;color:#d8b4fe;"><strong>width / height</strong> — o'lcham</li>
+      </ul>
+    </div>
+    <div class="lab-section" style="border:2px solid rgba(138,43,226,0.4);">
+      <div class="lab-header" style="background:rgba(60,0,100,0.6);color:#da70d6;font-family:'Fredoka One',sans-serif;">🔮 Sehrli Galereya Laboratoriyasi</div>
+      <div class="lab-body">
+        <div class="lab-editor">
+          <div class="lab-editor-header" style="background:rgba(20,0,40,0.9);color:#9b30ff;">✨ KOD YOZING</div>
+          <textarea id="editor3" oninput="runCode(3)" style="background:#0d0020;color:#e8c8ff;"><!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Sehrli Galereya</title>
+  <style>
+    body { background:linear-gradient(135deg,#1a0035,#0d001a); color:#e8c8ff; font-family:Arial,sans-serif; text-align:center; padding:20px; }
+    h1 { color:#da70d6; margin-bottom:20px; }
+    .gallery { display:flex; gap:15px; justify-content:center; flex-wrap:wrap; }
+    .gallery img { border-radius:12px; border:3px solid #9b30ff; box-shadow:0 0 20px rgba(155,48,255,0.5); }
+    p { color:#b48fd8; margin:10px 0; }
+  </style>
+</head>
+<body>
+  <h1>🔮 Sehrli Hayvonlar Galereyasi</h1>
+  <div class="gallery">
+    <img src="https://placecats.com/200/150" alt="Sehrli mushuk" width="200" height="150">
+    <img src="https://picsum.photos/200/150?random=5" alt="Sehrli manzara" width="200" height="150">
+    <img src="https://picsum.photos/200/150?random=8" alt="Sehrli tabiat" width="200" height="150">
+  </div>
+  <p>Har bir rasm — boshqa olamga deraza!</p>
+</body>
+</html></textarea>
+          <button class="lab-run-btn" onclick="runCode(3)" style="background:#7b1fa2;color:white;">▶ SEHRNI ISHLATISH</button>
+        </div>
+        <div class="lab-preview">
+          <div class="lab-preview-header" style="background:rgba(20,0,40,0.9);color:#9b30ff;">👁️ KO'RINISH</div>
+          <iframe id="preview3"></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="task-card" style="background:linear-gradient(135deg,rgba(50,0,80,0.5),rgba(25,0,45,0.6));border:2px solid rgba(138,43,226,0.3);">
+      <h3 style="color:#da70d6;">🎯 Sehrli Topshiriq — "Mening Hayvon Kitobim"</h3>
+      <p style="color:#d8b4fe;">Sevimli 3 ta hayvon yoki narsangizning rasmlarini ko'rsating:</p>
+      <ul class="task-steps">
+        <li data-step="1" style="color:#e8c8ff;"><code>picsum.photos/200/150?random=10</code> linkidan foydalaning</li>
+        <li data-step="2" style="color:#e8c8ff;">Har bir rasmning <strong>alt</strong> matnini o'zbek tilida yozing</li>
+        <li data-step="3" style="color:#e8c8ff;">Bitta rasmning <strong>width</strong> ni 300 ga o'zgartiring</li>
+        <li data-step="4" style="color:#e8c8ff;">Rasmlarning <strong>border</strong> rangini <code>#ffd700</code> ga o'zgartiring</li>
+      </ul>
+      <div class="reward-zone" style="background:rgba(100,0,150,0.2);border:1px solid rgba(138,43,226,0.3);color:#da70d6;">
+        <div class="stars-display">💜 💜 💜</div>
+        🔮 Ajoyib! Siz endi rasmlarni boshqara olasiz!
+      </div>
+      <button class="complete-btn" onclick="completeLesson(3)" style="background:linear-gradient(135deg,#7b1fa2,#da70d6);color:white;">✅ Sehrni O'rgandim! +100 XP</button>
+    </div>
+  </div>
+  <div class="lesson-nav">
+    <button class="nav-btn nav-prev" onclick="showLesson(2)">← 2-Dars</button>
+    <button class="nav-btn nav-next" onclick="showLesson(4)">4-Darsga ➜</button>
+  </div>
+</section>
+
+<!-- DARS 4 -->
+<section class="lesson-page" id="lesson4" style="background:linear-gradient(135deg,#000a00 0%,#001a0a 50%,#000a00 100%);">
+  <div class="lesson-hero" style="background:linear-gradient(135deg,rgba(0,100,0,0.4),rgba(0,60,0,0.3));">
+    <div class="lesson-hero-badge" style="background:rgba(0,255,100,0.1);color:#00ff64;border:1px solid #00ff64;font-family:'Share Tech Mono',monospace;">◼ DARS 4 — KIBERPANK 2077</div>
+    <h2 style="font-family:'Orbitron',sans-serif;color:#00ff64;font-size:28px;text-shadow:0 0 20px rgba(0,255,100,0.6);">Sehrli Ko'priklar</h2>
+    <p class="subtitle" style="color:#80ffa0;font-family:'Share Tech Mono',monospace;">&lt;a&gt; tegi — bir sahifadan ikkinchisiga o'tish portali</p>
+  </div>
+  <div class="lesson-body">
+    <div class="theory-card" style="background:rgba(0,15,5,0.8);border:2px solid rgba(0,255,100,0.3);">
+      <h3 style="color:#00ff64;font-family:'Orbitron',sans-serif;font-size:15px;">⚡ NEYRON ALOQA TIZIMI</h3>
+      <p style="color:#80ffa0;">Kiberpank dunyosida odamlar neyron linklar orqali bog'lanadi. HTML dunyosida bu — <strong style="color:#00ff64;">&lt;a&gt; tegi</strong>.</p>
+      <div class="analogy-box" style="background:rgba(0,100,0,0.15);border-left:4px solid #00ff64;color:#a0ffc0;font-family:'Share Tech Mono',monospace;font-size:13px;">
+        🌐 <strong>TELEPORTATSIYA ANALOGIYASI:</strong><br>
+        Portal oldida turgan odam uni bosadi — boshqa shaharda paydo bo'ladi! &lt;a&gt; tegi ham xuddi shu portal.<br><br>
+        <strong>target="_blank"</strong> — yangi tabda ochish buyrug'i.
+      </div>
+      <div class="code-snippet" style="border-left-color:#00ff64;">&lt;a href="https://google.com"&gt;Google ga o'tish&lt;/a&gt;
+&lt;a href="https://youtube.com" target="_blank"&gt;YouTube (yangi tab)&lt;/a&gt;
+&lt;a href="#bolim"&gt;Sahifa ichki bo'limga&lt;/a&gt;
+&lt;a href="mailto:siz@email.uz"&gt;Email yuborish&lt;/a&gt;
+&lt;a href="tel:+998901234567"&gt;📞 Qo'ng'iroq&lt;/a&gt;</div>
+      <ul>
+        <li style="margin:6px 0;color:#a0ffc0;"><code>href="https://..."</code> — tashqi saytga link</li>
+        <li style="margin:6px 0;color:#a0ffc0;"><code>href="#id"</code> — shu sahifadagi elementga</li>
+        <li style="margin:6px 0;color:#a0ffc0;"><code>target="_blank"</code> — yangi tabda ochish</li>
+      </ul>
+    </div>
+    <div class="lab-section" style="border:2px solid rgba(0,255,100,0.3);">
+      <div class="lab-header" style="background:rgba(0,20,5,0.8);color:#00ff64;font-family:'Share Tech Mono',monospace;font-size:13px;">⚡ NEYRON LINK LABORATORIYASI</div>
+      <div class="lab-body">
+        <div class="lab-editor">
+          <div class="lab-editor-header" style="background:rgba(0,5,0,0.9);color:#00cc50;font-family:'Share Tech Mono',monospace;">▸ KOD_EDITOR.exe</div>
+          <textarea id="editor4" oninput="runCode(4)" style="background:#000a02;color:#a0ffc0;font-family:'Share Tech Mono',monospace;"><!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Kiberpank Linklar</title>
+  <style>
+    body { background:#000a02; color:#a0ffc0; font-family:'Courier New',monospace; padding:20px; }
+    h1 { color:#00ff64; font-size:28px; }
+    h2 { color:#80ffa0; font-size:18px; margin-top:20px; }
+    a { color:#00ff64; text-decoration:none; border-bottom:1px solid #00ff6444; padding:2px 6px; border-radius:4px; }
+    a:hover { background:rgba(0,255,100,0.1); border-bottom-color:#00ff64; }
+    .link-card { background:rgba(0,50,20,0.3); border:1px solid rgba(0,255,100,0.2); border-radius:8px; padding:12px 16px; margin:10px 0; }
+  </style>
+</head>
+<body>
+  <h1>⚡ Neyron Portal Tizimi</h1>
+  <h2>🌐 Tashqi Portalar</h2>
+  <div class="link-card"><a href="https://google.com" target="_blank">🔍 Google Qidiruviga o'tish</a></div>
+  <div class="link-card"><a href="https://youtube.com" target="_blank">🎬 YouTube Video Portal</a></div>
+  <h2>📧 Muloqot Portallari</h2>
+  <div class="link-card"><a href="mailto:admin@kiberpank.uz">📩 Email yuborish</a></div>
+  <div class="link-card"><a href="tel:+998901234567">📞 Qo'ng'iroq qilish</a></div>
+  <h2>⬇️ Sahifa Ichki Portali</h2>
+  <div class="link-card"><a href="#malumot">📌 Pastga sakrash</a></div>
+  <br><br><br>
+  <div id="malumot" style="padding:15px;border:1px solid #00ff64;border-radius:8px;">🎯 Manzilga yetib keldingiz!</div>
+</body>
+</html></textarea>
+          <button class="lab-run-btn" onclick="runCode(4)" style="background:#006622;color:#00ff64;border:1px solid #00ff64;">▶ PORTALNI FAOLLASHTIRISH</button>
+        </div>
+        <div class="lab-preview">
+          <div class="lab-preview-header" style="background:rgba(0,5,0,0.9);color:#00cc50;font-family:'Share Tech Mono',monospace;">▸ VIZUAL_OUTPUT.exe</div>
+          <iframe id="preview4"></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="task-card" style="background:rgba(0,15,5,0.7);border:2px solid rgba(0,255,100,0.2);">
+      <h3 style="color:#00ff64;font-family:'Orbitron',sans-serif;font-size:14px;">🎯 MISSIYA: "MENING SEVIMLI SAYTLARIM"</h3>
+      <p style="color:#a0ffc0;">3 ta sevimli saytga linklar ro'yxati yarating:</p>
+      <ul class="task-steps">
+        <li data-step="1" style="color:#c0ffe0;">YouTube, Instagram va TikTok ga linklar qo'shing</li>
+        <li data-step="2" style="color:#c0ffe0;">Barchasi <strong>target="_blank"</strong> bilan yangi tabda ochilsin</li>
+        <li data-step="3" style="color:#c0ffe0;">Bitta email linki qo'shing</li>
+        <li data-step="4" style="color:#c0ffe0;">Linklarning rangini o'zingiz istagan rangga o'zgartiring</li>
+      </ul>
+      <div class="reward-zone" style="background:rgba(0,80,30,0.2);border:1px solid rgba(0,255,100,0.2);color:#00ff64;">
+        <div class="stars-display">💚 💚 💚</div>
+        ⚡ Siz endi saytlar o'rtasida ko'prik qura olasiz!
+      </div>
+      <button class="complete-btn" onclick="completeLesson(4)" style="background:linear-gradient(135deg,#006622,#00ff64);color:#000a02;font-weight:900;">✅ MISSIYA BAJARILDI! +100 XP</button>
+    </div>
+  </div>
+  <div class="lesson-nav">
+    <button class="nav-btn nav-prev" onclick="showLesson(3)">← 3-Dars</button>
+    <button class="nav-btn nav-next" onclick="showLesson(5)">5-Darsga ➜</button>
+  </div>
+</section>
+
+<!-- DARS 5 -->
+<section class="lesson-page" id="lesson5" style="background:linear-gradient(135deg,#1a0015 0%,#2d0028 50%,#1a0015 100%);">
+  <div class="lesson-hero" style="background:linear-gradient(135deg,rgba(220,50,150,0.3),rgba(150,0,100,0.2));">
+    <div class="lesson-hero-badge" style="background:rgba(255,50,150,0.2);color:#ff69b4;border:1px solid #ff1493;">👗 DARS 5 — PARIJ MODA UYI</div>
+    <h2 style="font-family:'Fredoka One',sans-serif;color:#ff69b4;text-shadow:0 0 25px rgba(255,105,180,0.5);">Virtual Kiyimlar — CSS!</h2>
+    <p class="subtitle" style="color:#ffb3d9;">CSS — saytingizga rang, shakl va go'zallik beruvchi "stilist"</p>
+  </div>
+  <div class="lesson-body">
+    <div class="theory-card" style="background:linear-gradient(135deg,rgba(100,0,80,0.4),rgba(60,0,50,0.5));border:2px solid rgba(255,50,150,0.3);">
+      <h3 style="color:#ff69b4;">👗 CSS — Saytning Kiyim-Kechagi</h3>
+      <p>HTML sayt tana skeleti bo'lsa, CSS — uning kiyimi, makiyaji va bezaklari! CSS = <strong style="color:#ff69b4;">Cascading Style Sheets</strong>.</p>
+      <div class="analogy-box" style="background:rgba(200,0,100,0.15);border-left:4px solid #ff1493;color:#ffb3d9;">
+        👒 <strong>MODA ANALOGIYASI:</strong><br>
+        CSS yozish uch qismdan iborat:<br>
+        <strong>SELEKTOR</strong> { <strong>XUSUSIYAT</strong>: <strong>QIYMAT</strong>; }<br>
+        h1 { color: red; }  ← "h1 ga qizil rang ber"
+      </div>
+      <div class="code-snippet" style="border-left-color:#ff1493;">body {
+  background-color: #f0e6ff;
+  color: #333333;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  padding: 20px;
+}
+h1 {
+  color: #ff1493;
+  text-align: center;
+  font-size: 36px;
+}
+p {
+  background-color: #ffe6f3;
+  padding: 10px;
+  border-radius: 8px;
+  border: 2px solid #ff69b4;
+}</div>
+    </div>
+    <div class="lab-section" style="border:2px solid rgba(255,50,150,0.4);">
+      <div class="lab-header" style="background:rgba(100,0,70,0.6);color:#ff69b4;font-family:'Fredoka One',sans-serif;">👗 Moda Atelye Laboratoriyasi</div>
+      <div class="lab-body">
+        <div class="lab-editor">
+          <div class="lab-editor-header" style="background:rgba(40,0,30,0.9);color:#ff1493;">✂️ STILIST DASTURI</div>
+          <textarea id="editor5" oninput="runCode(5)" style="background:#120010;color:#ffb3d9;"><!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Mening Vizitka Saytim</title>
+  <style>
+    body { background:linear-gradient(135deg,#667eea 0%,#764ba2 100%); min-height:100vh; display:flex; align-items:center; justify-content:center; font-family:Georgia,serif; margin:0; }
+    .vizitka { background:white; border-radius:20px; padding:40px; max-width:350px; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,0.3); }
+    .avatar { width:100px; height:100px; border-radius:50%; border:4px solid #764ba2; margin-bottom:16px; }
+    h1 { color:#333; font-size:24px; margin-bottom:4px; }
+    .kasb { color:#764ba2; font-size:14px; font-weight:bold; text-transform:uppercase; letter-spacing:2px; margin-bottom:16px; }
+    p { color:#666; font-size:14px; line-height:1.6; margin-bottom:20px; }
+    .linklar { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+    .btn-link { background:#764ba2; color:white; text-decoration:none; padding:8px 16px; border-radius:20px; font-size:13px; }
+    .btn-link:hover { background:#5a3680; }
+  </style>
+</head>
+<body>
+  <div class="vizitka">
+    <img class="avatar" src="https://api.dicebear.com/7.x/fun-emoji/svg?seed=felix" alt="Mening avatarm">
+    <h1>Abdulloh Karimov</h1>
+    <p class="kasb">🚀 Yosh Dasturchi</p>
+    <p>Salom! Men veb-saytlar yaratishni o'rganmoqdaman. HTML, CSS va JavaScript — mening qurollarim!</p>
+    <div class="linklar">
+      <a href="mailto:abdulloh@gmail.com" class="btn-link">📧 Email</a>
+      <a href="https://github.com" target="_blank" class="btn-link">💻 GitHub</a>
+      <a href="https://t.me/username" target="_blank" class="btn-link">✈️ Telegram</a>
+    </div>
+  </div>
+</body>
+</html></textarea>
+          <button class="lab-run-btn" onclick="runCode(5)" style="background:#c2185b;color:white;">👗 KIYINTIRISH!</button>
+        </div>
+        <div class="lab-preview">
+          <div class="lab-preview-header" style="background:rgba(40,0,30,0.9);color:#ff1493;">👁️ PODIUM</div>
+          <iframe id="preview5"></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="task-card" style="background:linear-gradient(135deg,rgba(80,0,60,0.5),rgba(50,0,40,0.6));border:2px solid rgba(255,50,150,0.3);">
+      <h3 style="color:#ff69b4;">🎯 1-OY YAKUNIY VAZIFASI — "O'Z VIZITKANGIZNI YARATING!"</h3>
+      <p style="color:#ffb3d9;">Namunani o'zingizning ma'lumotlaringiz bilan to'ldiring:</p>
+      <ul class="task-steps">
+        <li data-step="1" style="color:#ffd6ec;">Ismingiz va kasbingizni yozing</li>
+        <li data-step="2" style="color:#ffd6ec;">Avatar URLni <code>?seed=ISMINGIZ</code> ga o'zgartiring</li>
+        <li data-step="3" style="color:#ffd6ec;"><code>background</code> gradient ranglarini o'zgartiring</li>
+        <li data-step="4" style="color:#ffd6ec;">Real email va Telegram manzilingizni qo'ying</li>
+        <li data-step="5" style="color:#ffd6ec;">Yangi bo'limlar qo'shing (masalan: "Qiziqishlarim")</li>
+      </ul>
+      <div class="reward-zone" style="background:rgba(150,0,100,0.2);border:1px solid rgba(255,50,150,0.3);color:#ff69b4;">
+        <div class="stars-display">🌸 🌸 🌸 🌸 🌸</div>
+        🎊 TABRIKLAYMAN! Siz 1-oyni yakunladingiz!
+      </div>
+      <button class="complete-btn" onclick="completeLesson(5)" style="background:linear-gradient(135deg,#c2185b,#ff69b4);color:white;">✅ 1-OYNI YAKUNLADIM! 🎉 +200 XP</button>
+    </div>
+  </div>
+  <div class="lesson-nav">
+    <button class="nav-btn nav-prev" onclick="showLesson(4)">← 4-Dars</button>
+    <button class="nav-btn nav-next" onclick="showLesson(6)">6-Darsga ➜</button>
+  </div>
+</section>
+
+<!-- DARS 6 -->
+<section class="lesson-page" id="lesson6" style="background:linear-gradient(135deg,#1a0f00 0%,#2d1a00 50%,#1a0f00 100%);">
+  <div class="lesson-hero" style="background:linear-gradient(135deg,rgba(180,80,0,0.4),rgba(120,50,0,0.3));">
+    <div class="lesson-hero-badge" style="background:rgba(210,105,30,0.2);color:#d2691e;border:1px solid #cd853f;font-family:'Fredoka One',cursive;">🤠 DARS 6 — YOVVOYI G'ARB</div>
+    <h2 style="font-family:'Fredoka One',sans-serif;color:#d2691e;text-shadow:3px 3px 0 rgba(0,0,0,0.4);">Ekrandagi Qo'ng'iroq!</h2>
+    <p class="subtitle" style="color:#deb887;">&lt;button&gt; va JavaScript — tugma bosish va amal bajarish</p>
+  </div>
+  <div class="lesson-body">
+    <div class="theory-card" style="background:linear-gradient(135deg,rgba(80,40,0,0.5),rgba(50,20,0,0.6));border:2px solid rgba(210,105,30,0.3);">
+      <h3 style="color:#d2691e;">🤠 JavaScript — Saytning "Sherifi"!</h3>
+      <p>G'arb qishlog'ida Sheriff tartib o'rnatadi. JavaScript — bu sizning sahifangizdagi Sheriff!</p>
+      <div class="analogy-box" style="background:rgba(180,80,0,0.15);border-left:4px solid #cd853f;color:#deb887;">
+        🔔 <strong>QO'NG'IROQ ANALOGIYASI:</strong><br>
+        Tugmani bosasiz → JavaScript ishlaydi → Ekranda narsa ko'rinadi.<br><br>
+        JavaScript 3 asosiy narsani bajaradi:<br>
+        1. <strong>Topish:</strong> getElementById<br>
+        2. <strong>O'zgartirish:</strong> .textContent, .style<br>
+        3. <strong>Tinglash:</strong> onclick
+      </div>
+      <div class="code-snippet" style="border-left-color:#cd853f;">&lt;button onclick="salomayt()"&gt;Bosing!&lt;/button&gt;
+&lt;p id="xabar"&gt;Hali bosilmadi...&lt;/p&gt;
+&lt;script&gt;
+  function salomayt() {
+    alert("Salom, Yovvoyi G'arb!");
+  }
+  function ozgartir() {
+    document.getElementById("xabar").textContent = "Tugma bosildi! 🤠";
+  }
+&lt;/script&gt;</div>
+    </div>
+    <div class="lab-section" style="border:2px solid rgba(210,105,30,0.4);">
+      <div class="lab-header" style="background:rgba(80,40,0,0.7);color:#d2691e;font-family:'Fredoka One',sans-serif;">🔫 Sheriff Laboratoriyasi</div>
+      <div class="lab-body">
+        <div class="lab-editor">
+          <div class="lab-editor-header" style="background:rgba(30,15,0,0.9);color:#cd853f;">📜 SHERIFF BUYRUQLARI</div>
+          <textarea id="editor6" oninput="runCode(6)" style="background:#100800;color:#deb887;"><!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Yovvoyi G'arb</title>
+  <style>
+    body { background:linear-gradient(to bottom,#87CEEB,#d2a679); font-family:Georgia,serif; text-align:center; padding:30px; min-height:100vh; }
+    h1 { color:#5c3317; font-size:32px; }
+    #xabar { font-size:22px; color:#5c3317; background:rgba(255,255,255,0.7); padding:15px 30px; border-radius:10px; margin:20px auto; max-width:400px; border:2px dashed #cd853f; min-height:60px; }
+    button { background:#cd853f; color:white; border:none; padding:12px 24px; font-size:16px; border-radius:8px; cursor:pointer; margin:8px; font-family:Georgia,serif; }
+    button:hover { background:#a0522d; }
+    #hisoblagich { font-size:48px; color:#5c3317; font-weight:bold; margin:10px; }
+  </style>
+</head>
+<body>
+  <h1>🤠 Yovvoyi G'arb Sahnasi</h1>
+  <p id="xabar">Sheriff hali kelib qolmadi...</p>
+  <div id="hisoblagich">0</div>
+  <button onclick="sheriffKeldi()">🔫 Sheriff Keldi!</button>
+  <button onclick="qochdi()">🐴 Qochdi!</button>
+  <button onclick="hisobla()">➕ Hisob +1</button>
+  <button onclick="nollashtir()">🔄 Nollash</button>
+  <script>
+    let hisob = 0;
+    function sheriffKeldi() {
+      document.getElementById("xabar").textContent = "🤠 Sheriff qaytdi! Qo'llaringizni ko'taring!";
+      document.getElementById("xabar").style.color = "#8B0000";
+    }
+    function qochdi() {
+      document.getElementById("xabar").textContent = "🐴 Yomon odam qochdi! Shodlik!";
+      document.getElementById("xabar").style.color = "#228B22";
+    }
+    function hisobla() {
+      hisob = hisob + 1;
+      document.getElementById("hisoblagich").textContent = hisob;
+    }
+    function nollashtir() {
+      hisob = 0;
+      document.getElementById("hisoblagich").textContent = 0;
+      document.getElementById("xabar").textContent = "Hisob nollandi!";
+    }
+  </script>
+</body>
+</html></textarea>
+          <button class="lab-run-btn" onclick="runCode(6)" style="background:#a0522d;color:white;">🔫 ISHLATISH!</button>
+        </div>
+        <div class="lab-preview">
+          <div class="lab-preview-header" style="background:rgba(30,15,0,0.9);color:#cd853f;">🌵 SAYT</div>
+          <iframe id="preview6"></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="task-card" style="background:linear-gradient(135deg,rgba(80,40,0,0.5),rgba(50,20,0,0.6));border:2px solid rgba(210,105,30,0.3);">
+      <h3 style="color:#d2691e;">🎯 Topshiriq — "Mening Qo'ng'iroq Mashinam"</h3>
+      <p style="color:#deb887;">Quyidagi topshiriqlarni bajaring:</p>
+      <ul class="task-steps">
+        <li data-step="1" style="color:#f5deb3;">Yangi tugma: "🎵 Musiqa" — bosilganda sevimli qo'shig'ingiz nomini alert da chiqarsin</li>
+        <li data-step="2" style="color:#f5deb3;">Hisoblagich har bosishda "🐴" emojisi ko'paytirib ko'rsatsin</li>
+        <li data-step="3" style="color:#f5deb3;">Xabar matnining <strong>font-size</strong> ni JavaScript orqali o'zgartiruvchi tugma qo'shing</li>
+      </ul>
+      <div class="reward-zone" style="background:rgba(160,82,45,0.2);border:1px solid rgba(210,105,30,0.3);color:#d2691e;">
+        <div class="stars-display">🤠 🤠 🤠</div>
+        🎉 JavaScript bilan sahifani boshqarish — bu haqiqiy dasturchilik!
+      </div>
+      <button class="complete-btn" onclick="completeLesson(6)" style="background:linear-gradient(135deg,#a0522d,#d2691e);color:white;">✅ Sheriff Topshirig'ini Bajardim! +100 XP</button>
+    </div>
+  </div>
+  <div class="lesson-nav">
+    <button class="nav-btn nav-prev" onclick="showLesson(5)">← 5-Dars</button>
+    <button class="nav-btn nav-next" onclick="showLesson(7)">7-Darsga ➜</button>
+  </div>
+</section>
+
+<!-- DARS 7 -->
+<section class="lesson-page" id="lesson7" style="background:linear-gradient(135deg,#0a001a 0%,#1a0030 50%,#0a001a 100%);">
+  <div class="lesson-hero" style="background:linear-gradient(135deg,rgba(100,0,200,0.4),rgba(60,0,150,0.3));">
+    <div class="lesson-hero-badge" style="background:rgba(148,0,211,0.2);color:#ba55d3;border:1px solid #9400d3;">🎮 DARS 7 — ROBLOX OLAMI</div>
+    <h2 style="font-family:'Fredoka One',sans-serif;color:#da70d6;font-size:36px;text-shadow:0 0 25px rgba(218,112,214,0.6);">Sehrgarning Qutilari</h2>
+    <p class="subtitle" style="color:#e0a0ff;">O'zgaruvchilar — ma'lumotlarni qutilarda saqlash siri</p>
+  </div>
+  <div class="lesson-body">
+    <div class="theory-card" style="background:linear-gradient(135deg,rgba(60,0,100,0.5),rgba(30,0,60,0.6));border:2px solid rgba(148,0,211,0.4);">
+      <h3 style="color:#ba55d3;">📦 O'zgaruvchi = Nomlangan Quti!</h3>
+      <p>Roblox inventaryingizda har birining nomi va soni bor. O'zgaruvchilar ham xuddi shunday — nomli qutichalar!</p>
+      <div class="analogy-box" style="background:rgba(100,0,180,0.2);border-left:4px solid #9400d3;color:#e0a0ff;">
+        🎒 <strong>INVENTAR ANALOGIYASI:</strong><br>
+        <code>let oltin = 100;</code> — "oltin" qutisida 100 son<br>
+        <code>let ism = "Ali";</code> — "ism" qutisida matn<br>
+        <code>let tirikmi = true;</code> — ha/yo'q qiymat
+      </div>
+      <div class="code-snippet" style="border-left-color:#9400d3;">let ism = "Sardor";         // String (matn)
+let yosh = 15;              // Number (son)
+let oqiyaptimi = true;      // Boolean (ha/yo'q)
+
+let oltin = 100;
+oltin += 50;                // Endi oltin = 150
+
+const PI = 3.14159;         // O'zgarmaydigan qiymat
+
+let xabar = `Salom, ${ism}! Yoshingiz: ${yosh}`;</div>
+    </div>
+    <div class="lab-section" style="border:2px solid rgba(148,0,211,0.4);">
+      <div class="lab-header" style="background:rgba(50,0,80,0.7);color:#ba55d3;font-family:'Fredoka One',sans-serif;">🎮 Roblox Inventar Laboratoriyasi</div>
+      <div class="lab-body">
+        <div class="lab-editor">
+          <div class="lab-editor-header" style="background:rgba(20,0,40,0.9);color:#9400d3;">🎒 INVENTAR KODI</div>
+          <textarea id="editor7" oninput="runCode(7)" style="background:#08001a;color:#e0a0ff;"><!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Roblox Inventar</title>
+  <style>
+    body { background:linear-gradient(135deg,#1a0030,#0a0015); color:#e0a0ff; font-family:Arial,sans-serif; padding:20px; min-height:100vh; }
+    h1 { color:#ba55d3; text-align:center; }
+    .inventar { background:rgba(148,0,211,0.1); border:2px solid rgba(148,0,211,0.3); border-radius:12px; padding:20px; margin:15px 0; }
+    .stat { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05); font-size:16px; }
+    .stat span:last-child { color:#ffd700; font-weight:bold; }
+    button { background:#7b1fa2; color:white; border:none; padding:10px 20px; border-radius:8px; cursor:pointer; font-size:14px; margin:5px; }
+    button:hover { background:#9c27b0; }
+    #xabar { text-align:center; font-size:18px; color:#ffd700; min-height:30px; margin:10px 0; }
+  </style>
+</head>
+<body>
+  <h1>🎮 O'yinchi Inventari</h1>
+  <div class="inventar">
+    <div class="stat"><span>👤 O'yinchi:</span><span id="ism-stat">Ali</span></div>
+    <div class="stat"><span>💛 Oltin:</span><span id="oltin-stat">100</span></div>
+    <div class="stat"><span>❤️ Can:</span><span id="can-stat">3</span></div>
+    <div class="stat"><span>⚔️ Daraja:</span><span id="daraja-stat">1</span></div>
+  </div>
+  <p id="xabar">Salom, O'yinchi!</p>
+  <button onclick="oltinTop()">💛 +50 Oltin</button>
+  <button onclick="canYit()">💔 Can -1</button>
+  <button onclick="darajaKo()">⬆️ Daraja +1</button>
+  <button onclick="infoKor()">📊 Ma'lumot</button>
+  <script>
+    let ism = "Ali"; let oltin = 100; let can = 3; let daraja = 1;
+    function yangilaStatlar() {
+      document.getElementById("ism-stat").textContent = ism;
+      document.getElementById("oltin-stat").textContent = oltin;
+      document.getElementById("can-stat").textContent = can;
+      document.getElementById("daraja-stat").textContent = daraja;
+    }
+    function oltinTop() { oltin += 50; yangilaStatlar(); document.getElementById("xabar").textContent = "💛 Oltin topdingiz! Jami: " + oltin; }
+    function canYit() {
+      if (can > 0) { can -= 1; yangilaStatlar(); document.getElementById("xabar").textContent = "💔 Can yo'qotdingiz! Qoldi: " + can; }
+      else { document.getElementById("xabar").textContent = "💀 O'yin tugadi!"; }
+    }
+    function darajaKo() { daraja += 1; oltin += daraja * 10; yangilaStatlar(); document.getElementById("xabar").textContent = `🎉 ${daraja}-darajaga yetdingiz! +${daraja*10} oltin!`; }
+    function infoKor() { alert(`O'yinchi: ${ism}\nOltin: ${oltin}\nCan: ${can}\nDaraja: ${daraja}`); }
+  </script>
+</body>
+</html></textarea>
+          <button class="lab-run-btn" onclick="runCode(7)" style="background:#7b1fa2;color:white;">🎮 O'YINNI ISHLATISH</button>
+        </div>
+        <div class="lab-preview">
+          <div class="lab-preview-header" style="background:rgba(20,0,40,0.9);color:#9400d3;">👁️ O'YIN</div>
+          <iframe id="preview7"></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="task-card" style="background:linear-gradient(135deg,rgba(60,0,100,0.5),rgba(30,0,60,0.6));border:2px solid rgba(148,0,211,0.3);">
+      <h3 style="color:#ba55d3;">🎯 Topshiriq — "Mening Shaxsiy Inventarim"</h3>
+      <p style="color:#e0a0ff;">O'yinchi ma'lumotlarini o'zingiz haqida o'zgartiring:</p>
+      <ul class="task-steps">
+        <li data-step="1" style="color:#f0c0ff;"><code>ism</code> o'zgaruvchisiga o'z ismingizni yozing</li>
+        <li data-step="2" style="color:#f0c0ff;">Yangi <code>let maktab = "..."</code> o'zgaruvchisi qo'shing</li>
+        <li data-step="3" style="color:#f0c0ff;">"🍎 Ovqat" tugmasi — can +1 (lekin 3 dan ortiq bo'lmasin)</li>
+        <li data-step="4" style="color:#f0c0ff;">Template literal <code>`${ism} ...`</code> usulidan foydalaning</li>
+      </ul>
+      <div class="reward-zone" style="background:rgba(100,0,160,0.2);border:1px solid rgba(148,0,211,0.3);color:#ba55d3;">
+        <div class="stars-display">💜 💜 💜 💜</div>
+        🏆 O'zgaruvchilar — dasturlashning "miyasi"!
+      </div>
+      <button class="complete-btn" onclick="completeLesson(7)" style="background:linear-gradient(135deg,#7b1fa2,#ba55d3);color:white;">✅ Inventarni To'ldirdim! +100 XP</button>
+    </div>
+  </div>
+  <div class="lesson-nav">
+    <button class="nav-btn nav-prev" onclick="showLesson(6)">← 6-Dars</button>
+    <button class="nav-btn nav-next" onclick="showLesson(8)">8-Darsga ➜</button>
+  </div>
+</section>
+
+<!-- DARS 8 -->
+<section class="lesson-page" id="lesson8" style="background:linear-gradient(135deg,#001a00 0%,#002800 50%,#001a00 100%);">
+  <div class="lesson-hero" style="background:linear-gradient(135deg,rgba(255,0,0,0.2),rgba(0,150,0,0.2));">
+    <div class="lesson-hero-badge" style="background:rgba(255,165,0,0.2);color:#ffa500;border:1px solid #ff8c00;">🚦 DARS 8 — AVTOMAGISTRAL</div>
+    <h2 style="font-family:'Fredoka One',sans-serif;color:#ffa500;text-shadow:0 0 20px rgba(255,165,0,0.5);">Svetofor Qoidasi</h2>
+    <p class="subtitle" style="color:#ffd080;">if/else shartlari — qaror qabul qiluvchi mantiq</p>
+  </div>
+  <div class="lesson-body">
+    <div class="theory-card" style="background:linear-gradient(135deg,rgba(0,50,0,0.5),rgba(0,30,0,0.6));border:2px solid rgba(255,165,0,0.3);">
+      <h3 style="color:#ffa500;">🚦 if/else — Kod Svetofori!</h3>
+      <p>Magistralda haydayapsiz. Svetofor qizil — to'xtaysiz. Yashil — harakatlansiz. JavaScript if/else ham xuddi shunday!</p>
+      <div class="analogy-box" style="background:rgba(255,165,0,0.1);border-left:4px solid #ffa500;color:#ffd080;">
+        🛑 <strong>SVETOFOR ANALOGIYASI:</strong><br>
+        <em>"Agar yomg'ir yog'sa — soyabon ol. Aks holda — qoldirgin."</em>
+      </div>
+      <div class="code-snippet" style="border-left-color:#ffa500;">let yosh = 16;
+if (yosh >= 18) {
+  alert("Haydash guvohnomasi olish mumkin! 🚗");
+} else {
+  alert("Hali yoshsiz! ⏳");
+}
+
+let ball = 75;
+if (ball >= 90)      { alert("A'lo! 🏆"); }
+else if (ball >= 75) { alert("Yaxshi! ✅"); }
+else if (ball >= 60) { alert("Qoniqarli. 👍"); }
+else                 { alert("Qayta ishlang! ❌"); }
+
+// === tengmi?   !== teng emasmi?
+// >  kattami?   <  kichikmi?
+// >= katta yoki tengmi?</div>
+    </div>
+    <div class="lab-section" style="border:2px solid rgba(255,165,0,0.4);">
+      <div class="lab-header" style="background:rgba(0,40,0,0.7);color:#ffa500;font-family:'Fredoka One',sans-serif;">🚦 Svetofor Laboratoriyasi</div>
+      <div class="lab-body">
+        <div class="lab-editor">
+          <div class="lab-editor-header" style="background:rgba(0,10,0,0.9);color:#ffa500;">🛣️ TRAFIK BOSHQARUVI</div>
+          <textarea id="editor8" oninput="runCode(8)" style="background:#000a00;color:#a0ffa0;"><!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Svetofor Tizimi</title>
+  <style>
+    body { background:#1a1a1a; color:white; font-family:Arial,sans-serif; text-align:center; padding:30px; }
+    .svetofor { background:#333; width:80px; border-radius:10px; padding:10px; margin:0 auto 20px; border:3px solid #555; }
+    .chiroq { width:50px; height:50px; border-radius:50%; margin:8px auto; background:#333; transition:all 0.3s; }
+    .qizil-on  { background:#ff0000; box-shadow:0 0 20px #ff0000; }
+    .sariq-on  { background:#ffff00; box-shadow:0 0 20px #ffff00; }
+    .yashil-on { background:#00ff00; box-shadow:0 0 20px #00ff00; }
+    input[type=range] { width:200px; margin:15px 0; }
+    #tezlik-ko { font-size:32px; font-weight:bold; color:#ffa500; }
+    #holat { font-size:20px; padding:15px; border-radius:10px; margin:15px auto; max-width:300px; }
+    button { background:#555; color:white; border:none; padding:10px 20px; border-radius:8px; cursor:pointer; margin:5px; font-size:14px; }
+    button:hover { background:#777; }
+  </style>
+</head>
+<body>
+  <h1>🚦 Aqlli Svetofor Tizimi</h1>
+  <div class="svetofor">
+    <div class="chiroq" id="qizil"></div>
+    <div class="chiroq" id="sariq"></div>
+    <div class="chiroq" id="yashil"></div>
+  </div>
+  <p>Tezlik: <strong id="tezlik-ko">0</strong> km/soat</p>
+  <input type="range" min="0" max="120" value="0" oninput="tezlikniOzgartir(this.value)">
+  <div id="holat">Harakatlanmayapti</div>
+  <button onclick="tezlikniOzgartir(0)">🛑 To'xta</button>
+  <button onclick="tezlikniOzgartir(45)">🚶 Sekin</button>
+  <button onclick="tezlikniOzgartir(80)">🚗 Normal</button>
+  <button onclick="tezlikniOzgartir(130)">⚡ Tez!</button>
+  <script>
+    function tezlikniOzgartir(tezlik) {
+      tezlik = parseInt(tezlik);
+      document.getElementById("tezlik-ko").textContent = tezlik;
+      document.querySelector("input[type=range]").value = tezlik;
+      let q = document.getElementById("qizil");
+      let s = document.getElementById("sariq");
+      let y = document.getElementById("yashil");
+      let h = document.getElementById("holat");
+      q.className = "chiroq"; s.className = "chiroq"; y.className = "chiroq";
+      if (tezlik === 0) { q.className = "chiroq qizil-on"; h.style.background = "#ff000033"; h.style.color = "#ff4444"; h.textContent = "🛑 TO'XTAB TURING!"; }
+      else if (tezlik <= 30) { s.className = "chiroq sariq-on"; h.style.background = "#ffff0033"; h.style.color = "#ffff44"; h.textContent = "⚠️ Sekin yuring!"; }
+      else if (tezlik <= 90) { y.className = "chiroq yashil-on"; h.style.background = "#00ff0033"; h.style.color = "#44ff44"; h.textContent = "✅ Yo'l ochiq!"; }
+      else { q.className = "chiroq qizil-on"; h.style.background = "#ff000055"; h.style.color = "#ff2222"; h.textContent = "🚨 JUDA TEZ! Jarima!"; }
+    }
+  </script>
+</body>
+</html></textarea>
+          <button class="lab-run-btn" onclick="runCode(8)" style="background:#cc8800;color:white;">🚦 ISHLATISH</button>
+        </div>
+        <div class="lab-preview">
+          <div class="lab-preview-header" style="background:rgba(0,10,0,0.9);color:#ffa500;">👁️ TRAFIK</div>
+          <iframe id="preview8"></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="task-card" style="background:linear-gradient(135deg,rgba(0,40,0,0.5),rgba(0,20,0,0.6));border:2px solid rgba(255,165,0,0.3);">
+      <h3 style="color:#ffa500;">🎯 Topshiriq — "Imtihon Bahosi Tekshiruvchi"</h3>
+      <p style="color:#ffd080;">Ball kiritganda baho chiqaruvchi dastur yozing:</p>
+      <ul class="task-steps">
+        <li data-step="1" style="color:#ffe080;">Slider 0-100 oralig'ida bo'lsin</li>
+        <li data-step="2" style="color:#ffe080;">0-54: "❌ 2", 55-69: "👍 3", 70-84: "✅ 4", 85-100: "🏆 5"</li>
+        <li data-step="3" style="color:#ffe080;">Har bir baho uchun boshqa rang fon ishlating</li>
+        <li data-step="4" style="color:#ffe080;">Ball ko'rsatuvchi sonni katta qilib ko'rsating</li>
+      </ul>
+      <div class="reward-zone" style="background:rgba(200,100,0,0.15);border:1px solid rgba(255,165,0,0.3);color:#ffa500;">
+        <div class="stars-display">🟡 🟡 🟡</div>
+        💡 if/else — bu har qanday dasturning "miyasi"!
+      </div>
+      <button class="complete-btn" onclick="completeLesson(8)" style="background:linear-gradient(135deg,#cc8800,#ffa500);color:white;">✅ Svetoforni O'rgandim! +100 XP</button>
+    </div>
+  </div>
+  <div class="lesson-nav">
+    <button class="nav-btn nav-prev" onclick="showLesson(7)">← 7-Dars</button>
+    <button class="nav-btn nav-next" onclick="showLesson(9)">9-Darsga ➜</button>
+  </div>
+</section>
+
+<!-- DARS 9 -->
+<section class="lesson-page" id="lesson9" style="background:linear-gradient(135deg,#001a05 0%,#002d0a 50%,#001a05 100%);">
+  <div class="lesson-hero" style="background:linear-gradient(135deg,rgba(0,120,50,0.4),rgba(0,80,30,0.3));">
+    <div class="lesson-hero-badge" style="background:rgba(50,200,100,0.15);color:#50c878;border:1px solid #3cb371;">🦎 DARS 9 — TROPIK ORMON</div>
+    <h2 style="font-family:'Fredoka One',sans-serif;color:#7fff00;text-shadow:0 0 20px rgba(127,255,0,0.5);">Xameleon O'yini</h2>
+    <p class="subtitle" style="color:#90ee90;">Math.random() bilan tasodifiy ranglar o'yini yaratamiz</p>
+  </div>
+  <div class="lesson-body">
+    <div class="theory-card" style="background:linear-gradient(135deg,rgba(0,60,20,0.5),rgba(0,40,10,0.6));border:2px solid rgba(50,200,100,0.3);">
+      <h3 style="color:#7fff00;">🦎 Xameleon Qanday Rang O'zgartiradi?</h3>
+      <p>JavaScript da tasodifiy qiymat olish mumkin — bu <strong style="color:#7fff00;">Math.random()</strong> funksiyasi.</p>
+      <div class="analogy-box" style="background:rgba(0,120,50,0.15);border-left:4px solid #3cb371;color:#90ee90;">
+        🎲 <strong>ZAR ANALOGIYASI:</strong><br>
+        <code>Math.random()</code> — 0 dan 1 gacha tasodifiy kasr<br>
+        <code>Math.floor(Math.random() * 256)</code> — 0 dan 255 gacha butun son (RGB uchun!)
+      </div>
+      <div class="code-snippet" style="border-left-color:#3cb371;">Math.floor(Math.random() * 10) + 1  // 1 dan 10 gacha
+
+let r = Math.floor(Math.random() * 256);
+let g = Math.floor(Math.random() * 256);
+let b = Math.floor(Math.random() * 256);
+let rang = `rgb(${r}, ${g}, ${b})`;
+
+let ranglar = ["red", "blue", "green", "yellow"];
+let tasodifiy = ranglar[Math.floor(Math.random() * ranglar.length)];
+
+document.body.style.backgroundColor = rang;</div>
+    </div>
+    <div class="lab-section" style="border:2px solid rgba(50,200,100,0.4);">
+      <div class="lab-header" style="background:rgba(0,50,20,0.7);color:#7fff00;font-family:'Fredoka One',sans-serif;">🦎 Xameleon Laboratoriyasi</div>
+      <div class="lab-body">
+        <div class="lab-editor">
+          <div class="lab-editor-header" style="background:rgba(0,15,5,0.9);color:#3cb371;">🌿 ORMON KODI</div>
+          <textarea id="editor9" oninput="runCode(9)" style="background:#001005;color:#90ee90;"><!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Xameleon O'yini</title>
+  <style>
+    body { background:#1a4a2e; color:white; font-family:Arial,sans-serif; text-align:center; padding:30px; min-height:100vh; transition:background-color 0.5s ease; }
+    h1 { font-size:36px; margin-bottom:10px; }
+    #rang-kodi { font-size:20px; background:rgba(0,0,0,0.3); padding:10px 20px; border-radius:8px; margin:15px auto; display:inline-block; font-family:monospace; }
+    .xameleon { font-size:100px; margin:20px 0; display:block; }
+    button { background:rgba(255,255,255,0.2); color:white; border:2px solid rgba(255,255,255,0.4); padding:12px 28px; border-radius:25px; cursor:pointer; font-size:18px; margin:8px; transition:all 0.3s; }
+    button:hover { background:rgba(255,255,255,0.3); transform:scale(1.05); }
+    #hisoblagich { font-size:16px; opacity:0.7; margin-top:20px; }
+    .rang-grid { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:15px 0; }
+    .rang-karta { width:50px; height:50px; border-radius:8px; border:2px solid rgba(255,255,255,0.3); }
+  </style>
+</head>
+<body>
+  <h1>🦎 Xameleon O'yini</h1>
+  <span class="xameleon">🦎</span>
+  <div id="rang-kodi">Hali bosilmadi</div>
+  <div class="rang-grid" id="rang-tarixi"></div>
+  <button onclick="rangOzgartir()">🎨 Rang O'zgartir!</button>
+  <button onclick="qoronga()">🌙 Qorong'i Rejim</button>
+  <button onclick="kamalak()">🌈 Kamalak!</button>
+  <p id="hisoblagich">O'zgartirishlar soni: 0</p>
+  <script>
+    let hisob = 0; let tarix = [];
+    function tasodifiyRGB() {
+      let r = Math.floor(Math.random()*256);
+      let g = Math.floor(Math.random()*256);
+      let b = Math.floor(Math.random()*256);
+      return { str: `rgb(${r},${g},${b})` };
+    }
+    function rangOzgartir() {
+      let rang = tasodifiyRGB();
+      document.body.style.backgroundColor = rang.str;
+      document.getElementById("rang-kodi").textContent = rang.str;
+      hisob++;
+      document.getElementById("hisoblagich").textContent = `O'zgartirishlar soni: ${hisob}`;
+      if (tarix.length >= 8) tarix.shift();
+      tarix.push(rang.str);
+      document.getElementById("rang-tarixi").innerHTML = tarix.map(r => `<div class="rang-karta" style="background:${r}" title="${r}"></div>`).join("");
+    }
+    function qoronga() { document.body.style.backgroundColor = "#000000"; document.getElementById("rang-kodi").textContent = "rgb(0,0,0)"; }
+    function kamalak() {
+      let i = 0; let kr = ["#ff0000","#ff7700","#ffff00","#00ff00","#0000ff","#8b00ff"];
+      let iv = setInterval(() => { document.body.style.backgroundColor = kr[i]; i++; if(i >= kr.length) clearInterval(iv); }, 300);
+    }
+  </script>
+</body>
+</html></textarea>
+          <button class="lab-run-btn" onclick="runCode(9)" style="background:#2e7d32;color:#7fff00;">🦎 ISHLATISH!</button>
+        </div>
+        <div class="lab-preview">
+          <div class="lab-preview-header" style="background:rgba(0,15,5,0.9);color:#3cb371;">👁️ ORMON</div>
+          <iframe id="preview9"></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="task-card" style="background:linear-gradient(135deg,rgba(0,60,20,0.5),rgba(0,40,10,0.6));border:2px solid rgba(50,200,100,0.3);">
+      <h3 style="color:#7fff00;">🎯 Topshiriq — "Kayfiyat Almashtiruvchi"</h3>
+      <p style="color:#90ee90;">Tasodifiy rang o'rniga "kayfiyat" tugmalar yarating:</p>
+      <ul class="task-steps">
+        <li data-step="1" style="color:#b0ffb0;">😊 "Xursand" tugmasi — sariq/to'q sariq rang</li>
+        <li data-step="2" style="color:#b0ffb0;">😢 "Xafa" tugmasi — ko'k/binafsha rang</li>
+        <li data-step="3" style="color:#b0ffb0;">😡 "G'azablangan" tugmasi — qizil/to'q qizil rang</li>
+        <li data-step="4" style="color:#b0ffb0;">Nechi marta qaysi kayfiyat bosilganini ko'rsating</li>
+      </ul>
+      <div class="reward-zone" style="background:rgba(0,100,40,0.2);border:1px solid rgba(50,200,100,0.3);color:#7fff00;">
+        <div class="stars-display">💚 💚 💚 💚</div>
+        🎨 Math.random() — bu kodni "tirik" qiladigan sehrli funksiya!
+      </div>
+      <button class="complete-btn" onclick="completeLesson(9)" style="background:linear-gradient(135deg,#2e7d32,#7fff00);color:#001a05;font-weight:900;">✅ Xameleonni O'rgandim! +100 XP</button>
+    </div>
+  </div>
+  <div class="lesson-nav">
+    <button class="nav-btn nav-prev" onclick="showLesson(8)">← 8-Dars</button>
+    <button class="nav-btn nav-next" onclick="showLesson(10)">10-Darsga ➜</button>
+  </div>
+</section>
+
+<!-- DARS 10 -->
+<section class="lesson-page" id="lesson10" style="background:linear-gradient(135deg,#000d1a 0%,#001a2e 50%,#000d1a 100%);">
+  <div class="lesson-hero" style="background:linear-gradient(135deg,rgba(0,100,200,0.3),rgba(0,60,150,0.2));">
+    <div class="lesson-hero-badge" style="background:rgba(0,180,255,0.15);color:#00b4ff;border:1px solid #0088cc;font-family:'Orbitron',sans-serif;font-size:10px;">🤖 DARS 10 — ROBOT FABRIKASI</div>
+    <h2 style="font-family:'Orbitron',sans-serif;color:#00cfff;font-size:26px;text-shadow:0 0 20px rgba(0,207,255,0.5);">Raqamli Yordamchi</h2>
+    <p class="subtitle" style="color:#80d8ff;">&lt;input&gt; elementlari va sodda kalkulyator yasash</p>
+  </div>
+  <div class="lesson-body">
+    <div class="theory-card" style="background:linear-gradient(135deg,rgba(0,30,60,0.6),rgba(0,15,40,0.7));border:2px solid rgba(0,130,200,0.4);">
+      <h3 style="color:#00cfff;font-family:'Orbitron',sans-serif;font-size:15px;">🤖 INPUT — FOYDALANUVCHI BILAN MULOQOT</h3>
+      <p style="color:#80d8ff;">Robot insonga savol beradi, javobini qabul qiladi. HTML da bu — <strong style="color:#00cfff;">&lt;input&gt;</strong> tegi!</p>
+      <div class="analogy-box" style="background:rgba(0,80,150,0.2);border-left:4px solid #0088cc;color:#a0d8ff;">
+        🏭 <strong>FABRIKA ANALOGIYASI:</strong><br>
+        &lt;input&gt; — xomashyo kirish joyi<br>
+        JavaScript — fabrika<br>
+        &lt;p&gt; yoki &lt;div&gt; — tayyor mahsulot ko'rinadigan joy
+      </div>
+      <div class="code-snippet" style="border-left-color:#0088cc;">&lt;input type="text" id="ism" placeholder="Ismingiz..."&gt;
+&lt;input type="number" id="son" placeholder="Son..."&gt;
+
+let qiymat = document.getElementById("ism").value;
+let sonQiymat = parseFloat(document.getElementById("son").value);</div>
+    </div>
+    <div class="lab-section" style="border:2px solid rgba(0,130,200,0.4);">
+      <div class="lab-header" style="background:rgba(0,20,50,0.8);color:#00cfff;font-family:'Orbitron',sans-serif;font-size:12px;">🤖 KALKULYATOR FABRIKASI</div>
+      <div class="lab-body">
+        <div class="lab-editor">
+          <div class="lab-editor-header" style="background:rgba(0,8,20,0.9);color:#0088cc;font-size:11px;">◈ KOD BLOKI</div>
+          <textarea id="editor10" oninput="runCode(10)" style="background:#00080f;color:#80d8ff;"><!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Robot Kalkulyator</title>
+  <style>
+    body { background:linear-gradient(135deg,#000d1a,#001a2e); color:#80d8ff; font-family:'Courier New',monospace; display:flex; align-items:center; justify-content:center; min-height:100vh; margin:0; }
+    .kalk { background:rgba(0,30,60,0.8); border:2px solid rgba(0,180,255,0.3); border-radius:20px; padding:30px; width:300px; box-shadow:0 0 40px rgba(0,100,200,0.2); }
+    h2 { color:#00cfff; text-align:center; font-size:18px; margin-bottom:20px; }
+    .ekran { background:rgba(0,0,0,0.5); border:1px solid rgba(0,180,255,0.3); border-radius:10px; padding:15px; text-align:right; font-size:28px; color:#00cfff; margin-bottom:15px; min-height:60px; }
+    input[type=number] { width:100%; background:rgba(0,50,100,0.3); border:1px solid rgba(0,180,255,0.3); border-radius:8px; color:#80d8ff; padding:10px; font-size:18px; text-align:center; margin:6px 0; font-family:'Courier New',monospace; }
+    .tugmalar { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:15px 0; }
+    .tugma { background:rgba(0,60,120,0.5); color:#00cfff; border:1px solid rgba(0,180,255,0.3); border-radius:8px; padding:12px; cursor:pointer; font-family:'Courier New',monospace; font-size:14px; transition:all 0.2s; }
+    .tugma:hover { background:rgba(0,100,200,0.5); }
+    .tozala { width:100%; grid-column:1/-1; background:rgba(200,0,0,0.2); border-color:rgba(255,0,0,0.3); color:#ff6666; }
+    #natija { text-align:center; color:#00ff88; font-size:14px; min-height:20px; }
+  </style>
+</head>
+<body>
+  <div class="kalk">
+    <h2>🤖 ROBOT KALK v2.0</h2>
+    <div class="ekran" id="ekran">0</div>
+    <input type="number" id="son1" placeholder="Birinchi son...">
+    <input type="number" id="son2" placeholder="Ikkinchi son...">
+    <div class="tugmalar">
+      <button class="tugma" onclick="hisob('+')">➕ Qo'shish</button>
+      <button class="tugma" onclick="hisob('-')">➖ Ayirish</button>
+      <button class="tugma" onclick="hisob('*')">✖️ Ko'paytirish</button>
+      <button class="tugma" onclick="hisob('/')">➗ Bo'lish</button>
+      <button class="tugma" onclick="hisob('%')">🔢 Qoldiq</button>
+      <button class="tugma" onclick="hisob('**')">💥 Daraja</button>
+      <button class="tugma tozala" onclick="tozala()">🗑️ TOZALASH</button>
+    </div>
+    <p id="natija"></p>
+  </div>
+  <script>
+    function hisob(amal) {
+      let s1 = parseFloat(document.getElementById("son1").value);
+      let s2 = parseFloat(document.getElementById("son2").value);
+      if (isNaN(s1) || isNaN(s2)) { document.getElementById("natija").textContent = "⚠️ Ikkala sonni kiriting!"; return; }
+      let nat;
+      if (amal==='+') nat=s1+s2;
+      else if (amal==='-') nat=s1-s2;
+      else if (amal==='*') nat=s1*s2;
+      else if (amal==='/') { if(s2===0){document.getElementById("natija").textContent="❌ Nolga bo'lib bo'lmaydi!";return;} nat=s1/s2; }
+      else if (amal==='%') nat=s1%s2;
+      else if (amal==='**') nat=Math.pow(s1,s2);
+      nat = Math.round(nat*10000)/10000;
+      document.getElementById("ekran").textContent = nat;
+      document.getElementById("natija").textContent = `${s1} ${amal} ${s2} = ${nat}`;
+    }
+    function tozala() {
+      document.getElementById("son1").value = "";
+      document.getElementById("son2").value = "";
+      document.getElementById("ekran").textContent = "0";
+      document.getElementById("natija").textContent = "";
+    }
+  </script>
+</body>
+</html></textarea>
+          <button class="lab-run-btn" onclick="runCode(10)" style="background:#0066aa;color:#00cfff;border:1px solid #0088cc;">◈ FAOLLASHTIRISH</button>
+        </div>
+        <div class="lab-preview">
+          <div class="lab-preview-header" style="background:rgba(0,8,20,0.9);color:#0088cc;font-size:11px;">◈ CHIQISH</div>
+          <iframe id="preview10"></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="task-card" style="background:linear-gradient(135deg,rgba(0,25,55,0.6),rgba(0,12,30,0.7));border:2px solid rgba(0,130,200,0.3);">
+      <h3 style="color:#00cfff;font-family:'Orbitron',sans-serif;font-size:14px;">🎯 MISSIYA: "AQLLI ROBOT"</h3>
+      <p style="color:#80d8ff;">Kalkulyatorni kuchaytiring:</p>
+      <ul class="task-steps">
+        <li data-step="1" style="color:#a0e8ff;">Uchta son uchun kalkulyator yarating</li>
+        <li data-step="2" style="color:#a0e8ff;">"√ Ildiz" tugmasi — <code>Math.sqrt(son1)</code></li>
+        <li data-step="3" style="color:#a0e8ff;">Oxirgi 5 ta hisob-kitob natijasini ro'yxat ko'rinishida saqlang</li>
+        <li data-step="4" style="color:#a0e8ff;">Son juft yoki toq ekanligini tekshiruvchi tugma (son % 2 === 0)</li>
+      </ul>
+      <div class="reward-zone" style="background:rgba(0,60,120,0.2);border:1px solid rgba(0,130,200,0.3);color:#00cfff;">
+        <div class="stars-display">🔵 🔵 🔵 🔵 🔵</div>
+        🤖 2-oy yakunlandi! Siz endi JavaScript bilan interaktiv ilovalar yoza olasiz!
+      </div>
+      <button class="complete-btn" onclick="completeLesson(10)" style="background:linear-gradient(135deg,#0066aa,#00cfff);color:#000d1a;font-weight:900;">✅ 2-OYNI YAKUNLADIM! 🎉 +200 XP</button>
+    </div>
+  </div>
+  <div class="lesson-nav">
+    <button class="nav-btn nav-prev" onclick="showLesson(9)">← 9-Dars</button>
+    <button class="nav-btn nav-next" onclick="showLesson(11)">11-Darsga ➜</button>
+  </div>
+</section>
+
+<!-- DARS 11 -->
+<section class="lesson-page" id="lesson11" style="background:linear-gradient(135deg,#0f0e17 0%,#1e1b2e 50%,#0f0e17 100%);">
+  <div class="lesson-hero" style="background:linear-gradient(135deg,rgba(255,200,50,0.2),rgba(200,150,0,0.15));">
+    <div class="lesson-hero-badge" style="background:rgba(255,200,0,0.15);color:#ffd700;border:1px solid #daa520;">📐 DARS 11 — ARXITEKTOR ATELYE</div>
+    <h2 style="font-family:'Fredoka One',sans-serif;color:#ffd700;text-shadow:0 0 20px rgba(255,215,0,0.4);">Me'mor Chizmasi</h2>
+    <p class="subtitle" style="color:#ffe580;">Shaxsiy saytingizni reja qilish — qurish oldidan chizamiz!</p>
+  </div>
+  <div class="lesson-body">
+    <div class="theory-card" style="background:linear-gradient(135deg,rgba(30,25,50,0.6),rgba(20,15,35,0.7));border:2px solid rgba(255,200,0,0.3);">
+      <h3 style="color:#ffd700;">🏛️ Bino Qurish Oldidan Reja Kerak!</h3>
+      <p>Arxitektor bino qurmasidan oldin chizma chizadi. HTML sayt ham xuddi shunday — avval rejalashtiring, keyin kodlang!</p>
+      <div class="analogy-box" style="background:rgba(200,150,0,0.1);border-left:4px solid #daa520;color:#ffe580;">
+        🏗️ <strong>BINO ANALOGIYASI:</strong><br>
+        Professional sayt quruvchi avval:<br>
+        1. Tema tanlaydi<br>2. Bo'limlar belgilaydi (Header, Main, Footer)<br>
+        3. Ranglar va shriftlar tanlaydi<br>4. Keyin kod yozadi!
+      </div>
+      <div class="code-snippet" style="border-left-color:#daa520;">&lt;header&gt;
+  &lt;h1&gt;Sayt Nomi&lt;/h1&gt;
+  &lt;nav&gt;&lt;a href="#bosh"&gt;Bosh Sahifa&lt;/a&gt;&lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;section id="bosh"&gt;
+    &lt;h2&gt;Xush Kelibsiz!&lt;/h2&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+  &lt;p&gt;© 2025 Mening Saytim&lt;/p&gt;
+&lt;/footer&gt;</div>
+    </div>
+    <div class="lab-section" style="border:2px solid rgba(255,200,0,0.4);">
+      <div class="lab-header" style="background:rgba(30,25,50,0.8);color:#ffd700;font-family:'Fredoka One',sans-serif;">📐 Shaxsiy Sayt Chizmasi</div>
+      <div class="lab-body">
+        <div class="lab-editor">
+          <div class="lab-editor-header" style="background:rgba(10,8,20,0.9);color:#daa520;">📏 LOYIHA KODI</div>
+          <textarea id="editor11" oninput="runCode(11)" style="background:#080612;color:#ffe580;"><!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Sevimli Mavzudagi Saytim</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:Arial,sans-serif;background:#f5f5f5;color:#333;}
+    header{background:linear-gradient(135deg,#1a237e,#283593);color:white;padding:20px 40px;display:flex;justify-content:space-between;align-items:center;}
+    header h1{font-size:24px;}
+    nav a{color:rgba(255,255,255,0.8);text-decoration:none;margin-left:20px;font-size:14px;padding:5px 12px;border-radius:20px;transition:all 0.2s;}
+    nav a:hover{background:rgba(255,255,255,0.2);color:white;}
+    .hero{background:linear-gradient(135deg,#e8eaf6,#c5cae9);padding:60px 40px;text-align:center;}
+    .hero h2{font-size:36px;color:#1a237e;margin-bottom:15px;}
+    .hero p{font-size:18px;color:#555;max-width:600px;margin:0 auto 25px;}
+    .hero-btn{background:#1a237e;color:white;text-decoration:none;padding:14px 32px;border-radius:30px;font-size:16px;font-weight:bold;}
+    main{padding:40px;}
+    .kartalar{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px;}
+    .karta{background:white;border-radius:12px;padding:25px;box-shadow:0 4px 15px rgba(0,0,0,0.08);text-align:center;}
+    .karta .emoji{font-size:40px;margin-bottom:10px;}
+    .karta h3{color:#1a237e;margin-bottom:8px;}
+    .karta p{color:#666;font-size:14px;}
+    footer{background:#1a237e;color:rgba(255,255,255,0.7);text-align:center;padding:20px;font-size:14px;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>⚽ Futbol Dunyosi</h1>
+    <nav>
+      <a href="#yangiliklar">Yangiliklar</a>
+      <a href="#jamoalar">Jamoalar</a>
+      <a href="#aloqa">Aloqa</a>
+    </nav>
+  </header>
+  <div class="hero">
+    <h2>Futbol — Bu Hayot!</h2>
+    <p>Sevimli sport yangiliklari, jonli o'yin natijalari va eng yaxshi futbolchilar haqida.</p>
+    <a href="#yangiliklar" class="hero-btn">🏆 Yangiliklarga O'tish</a>
+  </div>
+  <main>
+    <h2 id="yangiliklar">🔥 So'nggi Yangiliklar</h2>
+    <div class="kartalar">
+      <div class="karta"><div class="emoji">⚽</div><h3>Liga Chempioni</h3><p>Bu mavsumda eng kuchli jamoani toping!</p></div>
+      <div class="karta"><div class="emoji">🏆</div><h3>Jahon Kubogi</h3><p>Keyingi Jahon Kubogi qanday bo'ladi?</p></div>
+      <div class="karta"><div class="emoji">⭐</div><h3>Yil O'yinchisi</h3><p>Bu yilning eng yaxshi futbolchisi kim?</p></div>
+    </div>
+  </main>
+  <footer><p>© 2025 Futbol Dunyosi | HTML va CSS bilan yaratildi</p></footer>
+</body>
+</html></textarea>
+          <button class="lab-run-btn" onclick="runCode(11)" style="background:#4a3800;color:#ffd700;border:1px solid #daa520;">📐 QURISHNI BOSHLASH</button>
+        </div>
+        <div class="lab-preview">
+          <div class="lab-preview-header" style="background:rgba(10,8,20,0.9);color:#daa520;">👁️ SAYT ESKIZI</div>
+          <iframe id="preview11"></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="task-card" style="background:linear-gradient(135deg,rgba(25,20,45,0.6),rgba(15,12,30,0.7));border:2px solid rgba(255,200,0,0.3);">
+      <h3 style="color:#ffd700;">🎯 Topshiriq — "O'Z MAVZUINGIZNI TANLANG!"</h3>
+      <p style="color:#ffe580;">Namunani butunlay o'zingiz sevgan mavzuga moslang:</p>
+      <ul class="task-steps">
+        <li data-step="1" style="color:#fff0a0;">Mavzu tanlang: Musiqa? O'yin? Sport? Hayvonlar?</li>
+        <li data-step="2" style="color:#fff0a0;">Header va navigatsiya linklar mavzuingizga mos bo'lsin</li>
+        <li data-step="3" style="color:#fff0a0;">Hero bo'limida qiziqarli sarlavha va tavsif yozing</li>
+        <li data-step="4" style="color:#fff0a0;">3 ta karta yarating — har biriga mos emoji va tavsif</li>
+        <li data-step="5" style="color:#fff0a0;">Rang sxemasini o'zingiz istagancha o'zgartiring</li>
+      </ul>
+      <div class="reward-zone" style="background:rgba(180,120,0,0.15);border:1px solid rgba(255,200,0,0.3);color:#ffd700;">
+        <div class="stars-display">⭐ ⭐ ⭐ ⭐ ⭐</div>
+        🏛️ Professional veb-sayt arxitekturasi bilan tanishdingiz!
+      </div>
+      <button class="complete-btn" onclick="completeLesson(11)" style="background:linear-gradient(135deg,#4a3800,#ffd700);color:#0f0e17;font-weight:900;">✅ Sayt Rejasini Yaratdim! +100 XP</button>
+    </div>
+  </div>
+  <div class="lesson-nav">
+    <button class="nav-btn nav-prev" onclick="showLesson(10)">← 10-Dars</button>
+    <button class="nav-btn nav-next" onclick="showLesson(12)">12-Darsga ➜</button>
+  </div>
+</section>
+
+<!-- DARS 12 -->
+<section class="lesson-page" id="lesson12" style="background:linear-gradient(135deg,#0a0a0a 0%,#1a1a0a 50%,#0a0a0a 100%);">
+  <div class="lesson-hero" style="background:linear-gradient(135deg,rgba(100,80,0,0.3),rgba(80,60,0,0.2));">
+    <div class="lesson-hero-badge" style="background:rgba(200,150,0,0.15);color:#c8a000;border:1px solid #a08000;">🏰 DARS 12 — SAROY QURISH</div>
+    <h2 style="font-family:'Fredoka One',sans-serif;color:#d4a017;text-shadow:0 0 20px rgba(212,160,23,0.5);">Saroy Qurish</h2>
+    <p class="subtitle" style="color:#c8a060;">O'tilgan barcha bilimlarni bir sahifaga jamlash!</p>
+  </div>
+  <div class="lesson-body">
+    <div class="theory-card" style="background:linear-gradient(135deg,rgba(30,25,0,0.6),rgba(20,15,0,0.7));border:2px solid rgba(200,150,0,0.3);">
+      <h3 style="color:#d4a017;">👑 To'liq Sayt = Hamma Bilimlar Birga!</h3>
+      <p>Siz 11 ta dars davomida qurilish materiallarini yig'indingiz. Endi ularni bir saroyga joylaymiz!</p>
+      <div class="analogy-box" style="background:rgba(160,120,0,0.15);border-left:4px solid #a08000;color:#c8a060;">
+        🔨 <strong>QURILISH CHECKLISTI:</strong><br>
+        ✅ HTML skeleti • ✅ Sarlavhalar • ✅ Rasmlar • ✅ Linklar<br>
+        ✅ CSS stillar • ✅ Tugmalar • ✅ O'zgaruvchilar<br>
+        ✅ Shartlar • ✅ Math.random() • ✅ Input • ✅ Sayt tuzilishi<br>
+        → Endi BARCHASINI BITTA SAHIFAGA SOLASIZ!
+      </div>
+    </div>
+    <div class="lab-section" style="border:2px solid rgba(200,150,0,0.4);">
+      <div class="lab-header" style="background:rgba(30,25,0,0.8);color:#d4a017;font-family:'Fredoka One',sans-serif;">🏰 To'liq Sayt Laboratoriyasi</div>
+      <div class="lab-body">
+        <div class="lab-editor">
+          <div class="lab-editor-header" style="background:rgba(10,8,0,0.9);color:#a08000;">🔨 LOYIHA KODI</div>
+          <textarea id="editor12" oninput="runCode(12)" style="background:#050400;color:#c8a060;font-size:12px;"><!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Mening Shaxsiy Portfolio Saytim</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    :root{--asosiy:#6c63ff;--qora:#1a1a2e;}
+    body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f0f5;color:#333;}
+    header{background:var(--qora);color:white;padding:16px 40px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;}
+    .logo{font-size:22px;font-weight:900;color:var(--asosiy);}
+    nav a{color:rgba(255,255,255,0.7);text-decoration:none;margin-left:25px;font-size:14px;}
+    nav a:hover{color:var(--asosiy);}
+    .hero{background:linear-gradient(135deg,var(--qora),#16213e);color:white;padding:80px 40px;text-align:center;min-height:400px;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+    .avatar-rasm{width:120px;height:120px;border-radius:50%;border:4px solid var(--asosiy);margin-bottom:20px;}
+    .hero h1{font-size:42px;margin-bottom:10px;}
+    .hero h1 span{color:var(--asosiy);}
+    .hero p{font-size:18px;opacity:0.7;max-width:500px;line-height:1.7;margin-bottom:25px;}
+    .hero-tugmalar{display:flex;gap:12px;justify-content:center;}
+    .btn-asosiy{padding:12px 28px;border-radius:30px;text-decoration:none;font-weight:bold;font-size:15px;background:var(--asosiy);color:white;border:none;cursor:pointer;transition:all 0.3s;font-family:inherit;}
+    .btn-asosiy:hover{transform:translateY(-2px);}
+    .btn-ikkinchi{padding:12px 28px;border-radius:30px;background:transparent;color:var(--asosiy);border:2px solid var(--asosiy);cursor:pointer;font-weight:bold;font-size:15px;text-decoration:none;font-family:inherit;}
+    main{padding:60px 40px;}
+    .section-sarlavha{text-align:center;font-size:28px;font-weight:900;color:var(--qora);margin-bottom:30px;}
+    .konikma-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:50px;}
+    .konikma-karta{background:white;border-radius:12px;padding:20px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,0.08);transition:transform 0.2s;}
+    .konikma-karta:hover{transform:translateY(-5px);}
+    .konikma-emoji{font-size:36px;margin-bottom:8px;}
+    .konikma-nomi{font-weight:bold;color:var(--qora);}
+    .daraja{height:6px;background:#eee;border-radius:3px;margin-top:10px;overflow:hidden;}
+    .daraja div{height:100%;background:var(--asosiy);border-radius:3px;}
+    .kalk-bolim{background:white;border-radius:16px;padding:30px;box-shadow:0 4px 15px rgba(0,0,0,0.08);max-width:500px;margin:0 auto 50px;}
+    .kalk-bolim h3{color:var(--qora);margin-bottom:16px;}
+    .kalk-row{display:flex;gap:10px;margin-bottom:12px;}
+    .kalk-input{flex:1;padding:10px 14px;border:2px solid #eee;border-radius:8px;font-size:16px;font-family:inherit;}
+    .kalk-input:focus{outline:none;border-color:var(--asosiy);}
+    .kalk-tugma-grup{display:flex;gap:8px;flex-wrap:wrap;}
+    .kalk-btn{flex:1;padding:10px;background:var(--qora);color:white;border:none;border-radius:8px;cursor:pointer;font-size:14px;min-width:60px;}
+    .kalk-btn:hover{background:var(--asosiy);}
+    #kalk-natija{margin-top:12px;padding:12px 16px;background:#f5f5ff;border-radius:8px;font-size:18px;font-weight:bold;color:var(--asosiy);text-align:center;min-height:46px;}
+    .galereya{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:50px;}
+    .galereya img{width:100%;height:160px;object-fit:cover;border-radius:10px;transition:transform 0.2s;cursor:pointer;}
+    .galereya img:hover{transform:scale(1.03);}
+    .aloqa-kartalar{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+    .aloqa-karta{background:white;border-radius:12px;padding:20px 30px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,0.08);text-decoration:none;color:var(--qora);transition:all 0.2s;}
+    .aloqa-karta:hover{transform:translateY(-3px);color:var(--asosiy);}
+    .aloqa-emoji{font-size:32px;margin-bottom:8px;}
+    footer{background:var(--qora);color:rgba(255,255,255,0.5);text-align:center;padding:24px;font-size:14px;}
+    footer span{color:var(--asosiy);}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Ali.dev ⚡</div>
+    <nav>
+      <a href="#konikma">Ko'nikmalar</a>
+      <a href="#kalk">Kalkulyator</a>
+      <a href="#galereya">Galereya</a>
+      <a href="#aloqa">Aloqa</a>
+    </nav>
+  </header>
+  <div class="hero">
+    <img class="avatar-rasm" src="https://api.dicebear.com/7.x/bottts/svg?seed=Ali" alt="Avatar">
+    <h1>Salom, men <span>Ali</span>!</h1>
+    <p>Yosh dasturchi va sayt yaratuvchi. HTML, CSS va JavaScript — mening sevimli vositalarim!</p>
+    <div class="hero-tugmalar">
+      <button class="btn-asosiy" onclick="alert('Salom! 👋')">📩 Bog\'lanish</button>
+      <a href="#galereya" class="btn-ikkinchi">🖼️ Ishlarimni Ko'r</a>
+    </div>
+  </div>
+  <main>
+    <h2 class="section-sarlavha" id="konikma">💪 Ko'nikmalarim</h2>
+    <div class="konikma-grid">
+      <div class="konikma-karta"><div class="konikma-emoji">🌐</div><div class="konikma-nomi">HTML</div><div class="daraja"><div style="width:90%"></div></div></div>
+      <div class="konikma-karta"><div class="konikma-emoji">🎨</div><div class="konikma-nomi">CSS</div><div class="daraja"><div style="width:75%"></div></div></div>
+      <div class="konikma-karta"><div class="konikma-emoji">⚡</div><div class="konikma-nomi">JavaScript</div><div class="daraja"><div style="width:60%"></div></div></div>
+      <div class="konikma-karta"><div class="konikma-emoji">🎮</div><div class="konikma-nomi">O'yin yaratish</div><div class="daraja"><div style="width:45%"></div></div></div>
+    </div>
+    <div class="kalk-bolim" id="kalk">
+      <h3>🧮 Mening Kalkulyatorum</h3>
+      <div class="kalk-row">
+        <input class="kalk-input" type="number" id="p-s1" placeholder="Birinchi son">
+        <input class="kalk-input" type="number" id="p-s2" placeholder="Ikkinchi son">
+      </div>
+      <div class="kalk-tugma-grup">
+        <button class="kalk-btn" onclick="pHisob('+')">+</button>
+        <button class="kalk-btn" onclick="pHisob('-')">−</button>
+        <button class="kalk-btn" onclick="pHisob('*')">×</button>
+        <button class="kalk-btn" onclick="pHisob('/')">÷</button>
+      </div>
+      <div id="kalk-natija">Natija shu yerda chiqadi...</div>
+    </div>
+    <h2 class="section-sarlavha" id="galereya">🖼️ Galereya</h2>
+    <div class="galereya">
+      <img src="https://picsum.photos/400/300?random=1" alt="Rasm 1" onclick="alert('1-rasm!')">
+      <img src="https://picsum.photos/400/300?random=2" alt="Rasm 2" onclick="alert('2-rasm!')">
+      <img src="https://picsum.photos/400/300?random=3" alt="Rasm 3" onclick="alert('3-rasm!')">
+      <img src="https://picsum.photos/400/300?random=4" alt="Rasm 4" onclick="alert('4-rasm!')">
+      <img src="https://picsum.photos/400/300?random=5" alt="Rasm 5" onclick="alert('5-rasm!')">
+      <img src="https://picsum.photos/400/300?random=6" alt="Rasm 6" onclick="alert('6-rasm!')">
+    </div>
+    <h2 class="section-sarlavha" id="aloqa">📞 Aloqa</h2>
+    <div class="aloqa-kartalar">
+      <a href="mailto:ali@gmail.com" class="aloqa-karta"><div class="aloqa-emoji">📧</div><div>Email</div></a>
+      <a href="https://t.me/ali" target="_blank" class="aloqa-karta"><div class="aloqa-emoji">✈️</div><div>Telegram</div></a>
+      <a href="https://github.com" target="_blank" class="aloqa-karta"><div class="aloqa-emoji">💻</div><div>GitHub</div></a>
+    </div>
+  </main>
+  <footer><p>❤️ <span>Ali</span> tomonidan HTML, CSS va JavaScript bilan yaratildi © 2025</p></footer>
+  <script>
+    function pHisob(amal) {
+      let s1 = parseFloat(document.getElementById("p-s1").value);
+      let s2 = parseFloat(document.getElementById("p-s2").value);
+      let el = document.getElementById("kalk-natija");
+      if (isNaN(s1)||isNaN(s2)){el.textContent="⚠️ Ikkala sonni kiriting!";return;}
+      let nat;
+      if(amal==='+')nat=s1+s2;else if(amal==='-')nat=s1-s2;else if(amal==='*')nat=s1*s2;
+      else if(amal==='/'){if(s2===0){el.textContent="❌ Nolga bo'lib bo'lmaydi!";return;}nat=s1/s2;}
+      el.textContent=`${s1} ${amal} ${s2} = ${Math.round(nat*1000)/1000}`;
+    }
+  </script>
+</body>
+</html></textarea>
+          <button class="lab-run-btn" onclick="runCode(12)" style="background:#4a3800;color:#d4a017;">🏰 SAROY QURISH!</button>
+        </div>
+        <div class="lab-preview">
+          <div class="lab-preview-header" style="background:rgba(10,8,0,0.9);color:#a08000;">👑 SAROY</div>
+          <iframe id="preview12"></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="task-card" style="background:linear-gradient(135deg,rgba(30,25,0,0.6),rgba(20,15,0,0.7));border:2px solid rgba(200,150,0,0.3);">
+      <h3 style="color:#d4a017;">🎯 BUYUK TOPSHIRIQ — "O'Z SAYTINGIZNI YARATING!"</h3>
+      <p style="color:#c8a060;">Namuna kodni TO'LIQ o'zingizniki qiling:</p>
+      <ul class="task-steps">
+        <li data-step="1" style="color:#ffe080;">Ismingiz, kasbingiz, qiziqishlaringizni yozing</li>
+        <li data-step="2" style="color:#ffe080;">--asosiy rangni o'zingiz sevgan rangga o'zgartiring</li>
+        <li data-step="3" style="color:#ffe080;">Ko'nikmalar bo'limini haqiqiy ko'nikmalaringiz bilan to'ldiring</li>
+        <li data-step="4" style="color:#ffe080;">Galereya rasmlarini sevimli temangizga moslang</li>
+        <li data-step="5" style="color:#ffe080;">Aloqa bo'limiga haqiqiy manzilingizni qo'ying</li>
+        <li data-step="6" style="color:#ffe080;">Footer ga o'z ismingizni yozing</li>
+      </ul>
+      <div class="reward-zone" style="background:rgba(180,120,0,0.2);border:1px solid rgba(200,150,0,0.3);color:#d4a017;">
+        <div class="stars-display">👑 👑 👑 👑 👑</div>
+        🏰 Siz real sayt yaratdingiz!
+      </div>
+      <button class="complete-btn" onclick="completeLesson(12)" style="background:linear-gradient(135deg,#4a3800,#d4a017);color:#0a0a0a;font-weight:900;">✅ Saroy Qurildi! +150 XP</button>
+    </div>
+  </div>
+  <div class="lesson-nav">
+    <button class="nav-btn nav-prev" onclick="showLesson(11)">← 11-Dars</button>
+    <button class="nav-btn nav-next" onclick="showLesson(13)">13-Darsga ➜</button>
+  </div>
+</section>
+
+<!-- DARS 13 -->
+<section class="lesson-page" id="lesson13" style="background:radial-gradient(ellipse at 30% 20%,#0a0030 0%,#000010 60%,#000000 100%);">
+  <div class="lesson-hero" style="background:linear-gradient(135deg,rgba(30,0,80,0.4),rgba(10,0,40,0.3));">
+    <div class="lesson-hero-badge" style="background:rgba(130,0,255,0.15);color:#a855f7;border:1px solid #7c3aed;font-family:'Orbitron',sans-serif;font-size:10px;">🛸 DARS 13 — KOINOTGA UCHISH</div>
+    <h2 style="font-family:'Orbitron',sans-serif;color:#c084fc;font-size:26px;text-shadow:0 0 25px rgba(192,132,252,0.5);">GitHub Pages'ga Uchish!</h2>
+    <p class="subtitle" style="color:#ddd6fe;">Saytingizni butun dunyoga bepul nashr qilish — qadamma-qadam</p>
+  </div>
+  <div class="lesson-body">
+    <div class="theory-card" style="background:linear-gradient(135deg,rgba(20,0,50,0.6),rgba(10,0,30,0.7));border:2px solid rgba(130,0,255,0.3);">
+      <h3 style="color:#c084fc;font-family:'Orbitron',sans-serif;font-size:14px;">🌌 INTERNETDA BEPUL SAYT</h3>
+      <p style="color:#ddd6fe;">Siz ajoyib sayt yaratdingiz! Internetga qo'yish uchun — <strong style="color:#c084fc;">GitHub Pages</strong>!</p>
+      <div class="analogy-box" style="background:rgba(100,0,200,0.15);border-left:4px solid #7c3aed;color:#ddd6fe;">
+        🚀 <strong>RAKETA ANALOGIYASI:</strong><br>
+        GitHub.com ga fayl yuklaysiz → GitHub Pages bepul hosting beradi → butun dunyo ko'ra oladi!<br>
+        Sizning sayt manzili: <code>https://ISMINGIZ.github.io/SAYT-NOMI</code>
+      </div>
+      <p style="color:#ddd6fe;margin:10px 0;"><strong style="color:#a855f7;">1-QADAM: GitHub hisobini yaratish</strong></p>
+      <div class="code-snippet" style="border-left-color:#7c3aed;font-size:13px;">1. github.com saytiga kiring
+2. "Sign Up" tugmasini bosing
+3. Email, parol va foydalanuvchi nomi kiriting
+4. Emailingizni tasdiqlang → Bepul (Free) rejani tanlang</div>
+      <p style="color:#ddd6fe;margin:10px 0;"><strong style="color:#a855f7;">2-QADAM: Repository yaratish</strong></p>
+      <div class="code-snippet" style="border-left-color:#7c3aed;font-size:13px;">1. "+" → "New repository"
+2. Nom: "mening-saytim"
+3. "Public" tanlang
+4. "Add a README file" belgilang
+5. "Create repository"</div>
+      <p style="color:#ddd6fe;margin:10px 0;"><strong style="color:#a855f7;">3-QADAM: Fayllarni yuklash</strong></p>
+      <div class="code-snippet" style="border-left-color:#7c3aed;font-size:13px;">"Add file" → "Upload files" → index.html yuklang → "Commit changes"</div>
+      <p style="color:#ddd6fe;margin:10px 0;"><strong style="color:#a855f7;">4-QADAM: GitHub Pages yoqish</strong></p>
+      <div class="code-snippet" style="border-left-color:#7c3aed;font-size:13px;">Settings → Pages → Deploy from branch → main → / (root) → Save
+2-3 daqiqa kuting → ✅ Saytingiz manzili ko'rinadi!</div>
+    </div>
+    <div class="lab-section" style="border:2px solid rgba(130,0,255,0.4);">
+      <div class="lab-header" style="background:rgba(20,0,50,0.8);color:#c084fc;font-family:'Orbitron',sans-serif;font-size:12px;">🛸 NASHRGA TAYYOR SAYT</div>
+      <div class="lab-body">
+        <div class="lab-editor">
+          <div class="lab-editor-header" style="background:rgba(5,0,15,0.9);color:#7c3aed;">🚀 FINAL KOD</div>
+          <textarea id="editor13" oninput="runCode(13)" style="background:#020008;color:#ddd6fe;font-size:12px;"><!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Ali Karimov — Portfolio</title>
+  <meta name="description" content="Ali Karimovning shaxsiy portfolio sayt">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Segoe UI',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh;}
+    .container{max-width:900px;margin:0 auto;padding:0 20px;}
+    .nav{background:rgba(15,23,42,0.95);padding:16px 0;position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(99,102,241,0.2);}
+    .nav .container{display:flex;justify-content:space-between;align-items:center;}
+    .nav-logo{font-size:20px;font-weight:900;color:#818cf8;}
+    .nav a{color:#94a3b8;text-decoration:none;margin-left:20px;font-size:14px;}
+    .nav a:hover{color:#818cf8;}
+    .hero{padding:80px 0;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(99,102,241,0.15) 0%,transparent 60%);}
+    .hero h1{font-size:48px;font-weight:900;background:linear-gradient(135deg,#818cf8,#a78bfa,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:16px;}
+    .hero p{font-size:18px;color:#94a3b8;margin-bottom:30px;}
+    .hero-btn{display:inline-block;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:white;text-decoration:none;padding:14px 36px;border-radius:30px;font-weight:bold;font-size:15px;transition:all 0.3s;}
+    .hero-btn:hover{transform:translateY(-3px);}
+    .bolim{padding:60px 0;}
+    .bolim-sarlavha{font-size:28px;font-weight:900;color:white;text-align:center;margin-bottom:40px;}
+    .bolim-sarlavha em{color:#818cf8;font-style:normal;}
+    .loyihalar{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+    .loyiha-karta{background:rgba(30,41,59,0.8);border:1px solid rgba(99,102,241,0.2);border-radius:16px;padding:24px;transition:all 0.3s;}
+    .loyiha-karta:hover{transform:translateY(-4px);border-color:rgba(99,102,241,0.5);}
+    .loyiha-emoji{font-size:32px;margin-bottom:12px;}
+    .loyiha-nomi{font-size:18px;font-weight:bold;color:white;margin-bottom:8px;}
+    .loyiha-text{color:#94a3b8;font-size:14px;line-height:1.6;}
+    .tag{display:inline-block;background:rgba(99,102,241,0.2);color:#a5b4fc;padding:3px 10px;border-radius:12px;font-size:12px;margin:8px 4px 0 0;}
+    .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:30px 0;}
+    .stat-karta{background:rgba(30,41,59,0.8);border:1px solid rgba(99,102,241,0.2);border-radius:12px;padding:24px;text-align:center;}
+    .stat-son{font-size:42px;font-weight:900;color:#818cf8;}
+    .stat-nomi{color:#64748b;font-size:14px;margin-top:6px;}
+    footer{background:rgba(15,23,42,0.95);border-top:1px solid rgba(99,102,241,0.15);padding:30px 0;text-align:center;color:#475569;}
+    footer a{color:#818cf8;text-decoration:none;margin:0 10px;}
+  </style>
+</head>
+<body>
+  <nav class="nav"><div class="container"><div class="nav-logo">⚡ Ali.dev</div><div><a href="#loyiha">Loyihalar</a><a href="mailto:ali@gmail.com">Aloqa</a></div></div></nav>
+  <div class="hero"><div class="container"><h1>Ali Karimov</h1><p>Yosh veb-dasturchi · HTML, CSS, JavaScript</p><a href="#loyiha" class="hero-btn">🚀 Loyihalarimni Ko'r</a></div></div>
+  <div class="container">
+    <div class="stat-grid">
+      <div class="stat-karta"><div class="stat-son" id="ls">0</div><div class="stat-nomi">Loyiha</div></div>
+      <div class="stat-karta"><div class="stat-son" id="ks">0</div><div class="stat-nomi">O'quv kuni</div></div>
+      <div class="stat-karta"><div class="stat-son" id="cs">0</div><div class="stat-nomi">Kod qatori</div></div>
+    </div>
+  </div>
+  <div class="bolim" id="loyiha"><div class="container">
+    <h2 class="bolim-sarlavha">Mening <em>Loyihalarim</em></h2>
+    <div class="loyihalar">
+      <div class="loyiha-karta"><div class="loyiha-emoji">🌐</div><div class="loyiha-nomi">Portfolio Sayt</div><div class="loyiha-text">HTML, CSS va JavaScript yordamida.</div><span class="tag">HTML</span><span class="tag">CSS</span></div>
+      <div class="loyiha-karta"><div class="loyiha-emoji">🧮</div><div class="loyiha-nomi">Kalkulyator</div><div class="loyiha-text">Interaktiv kalkulyator.</div><span class="tag">JavaScript</span></div>
+      <div class="loyiha-karta"><div class="loyiha-emoji">🦎</div><div class="loyiha-nomi">Rang O'yini</div><div class="loyiha-text">Math.random() bilan.</div><span class="tag">JavaScript</span><span class="tag">CSS</span></div>
+      <div class="loyiha-karta"><div class="loyiha-emoji">📖</div><div class="loyiha-nomi">Yaqinda...</div><div class="loyiha-text">Keyingi loyiham ustida ishlamoqdaman.</div><span class="tag">Coming soon</span></div>
+    </div>
+  </div></div>
+  <footer><p>❤️ HTML, CSS va JavaScript bilan yaratildi</p><p style="margin-top:10px;"><a href="mailto:ali@gmail.com">📧 Email</a><a href="https://t.me/ali" target="_blank">✈️ Telegram</a><a href="https://github.com/ali" target="_blank">💻 GitHub</a></p></footer>
+  <script>
+    function animatsiya(id,max,d){let s=0;let iv=setInterval(()=>{s+=max/(d/20);if(s>=max){s=max;clearInterval(iv);}document.getElementById(id).textContent=Math.floor(s);},20);}
+    animatsiya("ls",4,1500);animatsiya("ks",90,2000);animatsiya("cs",1240,2500);
+  </script>
+</body>
+</html></textarea>
+          <button class="lab-run-btn" onclick="runCode(13)" style="background:#4c1d95;color:#c084fc;">🛸 UCHIRISH!</button>
+        </div>
+        <div class="lab-preview">
+          <div class="lab-preview-header" style="background:rgba(5,0,15,0.9);color:#7c3aed;">🌌 KOINOT</div>
+          <iframe id="preview13"></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="task-card" style="background:linear-gradient(135deg,rgba(20,0,50,0.6),rgba(10,0,30,0.7));border:2px solid rgba(130,0,255,0.3);">
+      <h3 style="color:#c084fc;font-family:'Orbitron',sans-serif;font-size:14px;">🎯 MISSIYA: "SAYTNI INTERNETGA CHIQARISH!"</h3>
+      <p style="color:#ddd6fe;">Haqiqiy GitHub Pages ga joylashtiring:</p>
+      <ul class="task-steps">
+        <li data-step="1" style="color:#ede9fe;">github.com ga kiring va hisob oching</li>
+        <li data-step="2" style="color:#ede9fe;">"mening-saytim" nomida yangi public repository yarating</li>
+        <li data-step="3" style="color:#ede9fe;">12-darsda yaratgan index.html ni upload qiling</li>
+        <li data-step="4" style="color:#ede9fe;">Settings → Pages → Deploy from branch → Save</li>
+        <li data-step="5" style="color:#ede9fe;">Sayt manzilini do'stingizga yuboring!</li>
+      </ul>
+      <div class="reward-zone" style="background:rgba(80,0,180,0.2);border:1px solid rgba(130,0,255,0.3);color:#c084fc;">
+        <div class="stars-display">🚀 🚀 🚀 🚀 🚀</div>
+        🛸 TABRIKLAYMAN! Siz endi internet sayt egasisiz!
+      </div>
+      <button class="complete-btn" onclick="completeLesson(13)" style="background:linear-gradient(135deg,#4c1d95,#c084fc);color:white;">✅ Koinotga Uchirim! +150 XP</button>
+    </div>
+  </div>
+  <div class="lesson-nav">
+    <button class="nav-btn nav-prev" onclick="showLesson(12)">← 12-Dars</button>
+    <button class="nav-btn nav-next" onclick="showLesson(14)">14-Darsga ➜</button>
+  </div>
+</section>
+
+<!-- DARS 14 -->
+<section class="lesson-page" id="lesson14" style="background:radial-gradient(ellipse at center,#1a1a00 0%,#0a0a00 50%,#000000 100%);">
+  <div class="lesson-hero" style="background:linear-gradient(135deg,rgba(255,215,0,0.2),rgba(200,150,0,0.15));">
+    <div class="lesson-hero-badge" style="background:rgba(255,215,0,0.15);color:#ffd700;border:1px solid #ffd700;">⭐ DARS 14 — BITIRUV KUNI</div>
+    <h2 style="font-family:'Fredoka One',sans-serif;color:#ffd700;font-size:40px;text-shadow:0 0 30px rgba(255,215,0,0.6);">Yulduzli Lahza! 🌟</h2>
+    <p class="subtitle" style="color:#ffe580;font-size:18px;">3 oylik yo'lning tantanali yakunlanishi!</p>
+  </div>
+  <div class="lesson-body">
+    <div class="theory-card" style="background:linear-gradient(135deg,rgba(50,40,0,0.5),rgba(30,25,0,0.6));border:2px solid rgba(255,215,0,0.4);">
+      <h3 style="color:#ffd700;font-size:24px;text-align:center;">🎓 Siz 3 Oyda Nima O'rgandingiz?</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0;">
+        <div style="background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.3);border-radius:12px;padding:16px;">
+          <p style="color:#ffd700;font-weight:900;margin-bottom:10px;">📅 1-OY: HTML &amp; CSS</p>
+          <p style="color:#ffe580;font-size:13px;line-height:1.8;">✅ html, head, body<br>✅ Sarlavhalar h1–h6<br>✅ Rasmlar img<br>✅ Linklar a + target<br>✅ CSS stillar<br>✅ Vizitka sayt</p>
+        </div>
+        <div style="background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.3);border-radius:12px;padding:16px;">
+          <p style="color:#ffd700;font-weight:900;margin-bottom:10px;">📅 2-OY: JavaScript</p>
+          <p style="color:#ffe580;font-size:13px;line-height:1.8;">✅ button va onclick<br>✅ let/const<br>✅ if/else<br>✅ Math.random()<br>✅ input va value<br>✅ Kalkulyator</p>
+        </div>
+        <div style="background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.3);border-radius:12px;padding:16px;">
+          <p style="color:#ffd700;font-weight:900;margin-bottom:10px;">📅 3-OY: Internet</p>
+          <p style="color:#ffe580;font-size:13px;line-height:1.8;">✅ Sayt rejalashtirish<br>✅ Semantik teglar<br>✅ To'liq portfolio<br>✅ GitHub Pages<br>✅ SEO meta teglar<br>✅ Animatsiyalar</p>
+        </div>
+        <div style="background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.3);border-radius:12px;padding:16px;">
+          <p style="color:#ffd700;font-weight:900;margin-bottom:10px;">📅 KEYINGI QADAM</p>
+          <p style="color:#ffe580;font-size:13px;line-height:1.8;">🔜 CSS Flexbox &amp; Grid<br>🔜 JavaScript massivlar<br>🔜 DOM manipulation<br>🔜 API dan ma'lumot<br>🔜 React framework<br>🔜 Backend (Node.js)</p>
+        </div>
+      </div>
+      <div class="analogy-box" style="background:rgba(255,215,0,0.1);border:2px solid rgba(255,215,0,0.4);color:#ffe580;text-align:center;padding:24px;border-radius:16px;">
+        <p style="font-size:20px;font-weight:900;color:#ffd700;margin-bottom:12px;">🏆 SIZNING YUTUQLARINGIZ</p>
+        <p style="font-size:15px;line-height:1.9;">3 oy oldin HTML nima ekanini bilmas edingiz.<br>Bugun esa siz Internet sayt egasisiz!<br><strong style="color:#ffd700;">Siz — DASTURCHI!</strong></p>
+      </div>
+    </div>
+    <div class="lab-section" style="border:2px solid rgba(255,215,0,0.4);">
+      <div class="lab-header" style="background:rgba(50,40,0,0.8);color:#ffd700;font-family:'Fredoka One',sans-serif;font-size:18px;justify-content:center;">⭐ BITIRUV ISHI — TAXMIN O'YINI</div>
+      <div class="lab-body">
+        <div class="lab-editor">
+          <div class="lab-editor-header" style="background:rgba(20,15,0,0.9);color:#daa520;">🏆 FINAL LOYIHA</div>
+          <textarea id="editor14" oninput="runCode(14)" style="background:#0a0800;color:#ffe580;font-size:12px;"><!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Bitiruv Loyihasi</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    :root{--oltin:#ffd700;--qora:#0a0a0a;--yashil:#00ff87;}
+    body{font-family:'Segoe UI',sans-serif;background:var(--qora);color:#c0c0c0;}
+    header{background:linear-gradient(135deg,#1a1200,#2d2000);border-bottom:3px solid var(--oltin);padding:20px 40px;display:flex;justify-content:space-between;align-items:center;}
+    .logo{color:var(--oltin);font-size:24px;font-weight:900;}
+    .nav-link{color:#c0c0c0;text-decoration:none;margin-left:20px;font-size:14px;}
+    .nav-link:hover{color:var(--oltin);}
+    .qahramonlik{background:radial-gradient(ellipse at 50% -20%,#2d2000 0%,#0a0800 60%);padding:80px 40px;text-align:center;}
+    .yulduz-animatsiya{width:120px;height:120px;border-radius:50%;border:4px solid var(--oltin);margin:0 auto 24px;display:flex;align-items:center;justify-content:center;font-size:64px;animation:yiltira 2s ease-in-out infinite;}
+    @keyframes yiltira{0%,100%{box-shadow:0 0 20px rgba(255,215,0,0.4);}50%{box-shadow:0 0 50px rgba(255,215,0,0.8);}}
+    .qahramonlik h1{font-size:48px;font-weight:900;background:linear-gradient(135deg,#ffd700,#fff9c4,#ffd700);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px;}
+    .badge-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px;}
+    .badge{background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.4);color:var(--oltin);padding:6px 16px;border-radius:20px;font-size:13px;font-weight:bold;}
+    .yutuqlar{padding:50px 40px;}
+    .yutuq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:20px;}
+    .yutuq-karta{background:rgba(255,215,0,0.05);border:1px solid rgba(255,215,0,0.2);border-radius:14px;padding:20px;text-align:center;transition:all 0.3s;cursor:default;}
+    .yutuq-karta:hover{background:rgba(255,215,0,0.1);transform:translateY(-4px);}
+    .yutuq-emoji{font-size:32px;margin-bottom:8px;}
+    .yutuq-nomi{font-weight:bold;color:var(--oltin);margin-bottom:6px;font-size:14px;}
+    .yutuq-izoh{font-size:13px;color:#888;}
+    .section-h{text-align:center;font-size:26px;color:var(--oltin);font-weight:900;}
+    .oyun-bolim{background:rgba(255,215,0,0.03);border:1px solid rgba(255,215,0,0.15);border-radius:20px;padding:30px;max-width:450px;margin:0 auto 40px;text-align:center;}
+    .oyun-bolim h3{color:var(--oltin);margin-bottom:12px;}
+    .oyun-son{font-size:72px;font-weight:900;color:var(--yashil);margin:10px 0;min-height:90px;display:flex;align-items:center;justify-content:center;}
+    .oyun-btn{background:rgba(255,215,0,0.15);border:2px solid var(--oltin);color:var(--oltin);padding:10px 18px;border-radius:25px;cursor:pointer;font-size:15px;font-weight:bold;margin:5px;transition:all 0.2s;font-family:inherit;}
+    .oyun-btn:hover{background:rgba(255,215,0,0.3);transform:scale(1.05);}
+    footer{background:linear-gradient(135deg,#1a1200,#0a0800);border-top:2px solid rgba(255,215,0,0.2);padding:40px;text-align:center;}
+    .footer-yulduzlar{font-size:28px;margin-bottom:12px;letter-spacing:6px;}
+    footer p{color:#888;font-size:14px;margin:6px 0;}
+    footer a{color:var(--oltin);text-decoration:none;margin:0 10px;}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">⭐ O'QUVCHI NOMI</div>
+    <nav><a href="#yutuq" class="nav-link">Yutuqlar</a><a href="#oyun" class="nav-link">Mini O'yin</a></nav>
+  </header>
+  <div class="qahramonlik">
+    <div class="yulduz-animatsiya">🎓</div>
+    <h1>BITIRUV KUNI!</h1>
+    <p style="color:#c0c0c0;font-size:18px;">3 oy • 14 dars • 1 dasturchi</p>
+    <div class="badge-row">
+      <span class="badge">🌐 HTML Ustasi</span>
+      <span class="badge">🎨 CSS Dizayneri</span>
+      <span class="badge">⚡ JS Dasturchisi</span>
+      <span class="badge">🚀 GitHub Kapitan</span>
+    </div>
+  </div>
+  <div class="yutuqlar" id="yutuq">
+    <h2 class="section-h">🏆 Mening Yutuqlarim</h2>
+    <div class="yutuq-grid">
+      <div class="yutuq-karta"><div class="yutuq-emoji">💀</div><div class="yutuq-nomi">HTML Skeleti</div><div class="yutuq-izoh">html, head, body!</div></div>
+      <div class="yutuq-karta"><div class="yutuq-emoji">📰</div><div class="yutuq-nomi">Sarlavha Ustasi</div><div class="yutuq-izoh">h1 dan h6 gacha!</div></div>
+      <div class="yutuq-karta"><div class="yutuq-emoji">🖼️</div><div class="yutuq-nomi">Rasm Sehrgari</div><div class="yutuq-izoh">img tegi!</div></div>
+      <div class="yutuq-karta"><div class="yutuq-emoji">🌉</div><div class="yutuq-nomi">Link Quruvchi</div><div class="yutuq-izoh">target="_blank"!</div></div>
+      <div class="yutuq-karta"><div class="yutuq-emoji">🎨</div><div class="yutuq-nomi">CSS Stilist</div><div class="yutuq-izoh">Rang, shrift, border!</div></div>
+      <div class="yutuq-karta"><div class="yutuq-emoji">⚡</div><div class="yutuq-nomi">JS Dasturchisi</div><div class="yutuq-izoh">button, alert, getElementById!</div></div>
+      <div class="yutuq-karta"><div class="yutuq-emoji">📦</div><div class="yutuq-nomi">O'zgaruvchi Egasi</div><div class="yutuq-izoh">let, const!</div></div>
+      <div class="yutuq-karta"><div class="yutuq-emoji">🚦</div><div class="yutuq-nomi">Mantiq Ustasi</div><div class="yutuq-izoh">if/else!</div></div>
+      <div class="yutuq-karta"><div class="yutuq-emoji">🎲</div><div class="yutuq-nomi">Tasodif Yaratuvchi</div><div class="yutuq-izoh">Math.random()!</div></div>
+      <div class="yutuq-karta"><div class="yutuq-emoji">🤖</div><div class="yutuq-nomi">Input Boshqaruvchi</div><div class="yutuq-izoh">Foydalanuvchi muloqoti!</div></div>
+      <div class="yutuq-karta"><div class="yutuq-emoji">🏰</div><div class="yutuq-nomi">Sayt Quruvchi</div><div class="yutuq-izoh">To'liq portfolio!</div></div>
+      <div class="yutuq-karta"><div class="yutuq-emoji">🚀</div><div class="yutuq-nomi">GitHub Kapitan</div><div class="yutuq-izoh">Saytim internetda!</div></div>
+    </div>
+  </div>
+  <div id="oyun" style="padding:0 40px 40px;">
+    <div class="oyun-bolim">
+      <h3>🎯 Taxmin Qilish O'yini</h3>
+      <p style="color:#888;margin-bottom:15px;font-size:14px;">1 dan 10 gacha son tanladim. Taxmin qiling!</p>
+      <div class="oyun-son" id="oyun-ekran">❓</div>
+      <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0;">
+        <button class="oyun-btn" onclick="taxmin(1)">1</button>
+        <button class="oyun-btn" onclick="taxmin(2)">2</button>
+        <button class="oyun-btn" onclick="taxmin(3)">3</button>
+        <button class="oyun-btn" onclick="taxmin(4)">4</button>
+        <button class="oyun-btn" onclick="taxmin(5)">5</button>
+        <button class="oyun-btn" onclick="taxmin(6)">6</button>
+        <button class="oyun-btn" onclick="taxmin(7)">7</button>
+        <button class="oyun-btn" onclick="taxmin(8)">8</button>
+        <button class="oyun-btn" onclick="taxmin(9)">9</button>
+        <button class="oyun-btn" onclick="taxmin(10)">10</button>
+      </div>
+      <button class="oyun-btn" onclick="yangiOyin()" style="width:100%;margin-top:8px;">🔄 Yangi O'yin</button>
+      <p id="urinishlar" style="color:#888;font-size:13px;margin-top:10px;"></p>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-yulduzlar">⭐ ⭐ ⭐ ⭐ ⭐</div>
+    <p>3 oylik yo'l muvaffaqiyatli yakunlandi!</p>
+    <p style="margin:10px 0;"><a href="https://github.com" target="_blank">💻 GitHub</a><a href="mailto:siz@gmail.com">📧 Email</a></p>
+    <p>🚀 Kelgusi qadam: React.js va Backend!</p>
+  </footer>
+  <script>
+    let maxfiy = Math.floor(Math.random()*10)+1; let urinish = 0;
+    function taxmin(son) {
+      urinish++;
+      let ekran = document.getElementById("oyun-ekran");
+      let urinEl = document.getElementById("urinishlar");
+      if(son===maxfiy){ekran.textContent="🎉";ekran.style.color="#ffd700";urinEl.textContent=`✅ To'g'ri! ${urinish}-urinishda topdingiz! Son: ${maxfiy}`;}
+      else if(son<maxfiy){ekran.textContent="⬆️";ekran.style.color="#00ff87";urinEl.textContent=`${urinish}-urinish: ${son} — KATTAROQ!`;}
+      else{ekran.textContent="⬇️";ekran.style.color="#ff6b6b";urinEl.textContent=`${urinish}-urinish: ${son} — KICHIKROQ!`;}
+    }
+    function yangiOyin(){maxfiy=Math.floor(Math.random()*10)+1;urinish=0;document.getElementById("oyun-ekran").textContent="❓";document.getElementById("oyun-ekran").style.color="#00ff87";document.getElementById("urinishlar").textContent="";}
+  </script>
+</body>
+</html></textarea>
+          <button class="lab-run-btn" onclick="runCode(14)" style="background:#4a3800;color:#ffd700;border:1px solid #ffd700;">⭐ BITIRUV SAYTIM!</button>
+        </div>
+        <div class="lab-preview">
+          <div class="lab-preview-header" style="background:rgba(20,15,0,0.9);color:#daa520;">🌟 SAYT</div>
+          <iframe id="preview14"></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="task-card" style="background:linear-gradient(135deg,rgba(60,50,0,0.5),rgba(40,30,0,0.6));border:3px solid rgba(255,215,0,0.5);">
+      <h3 style="color:#ffd700;font-size:22px;">🎯 YAKUNIY VAZIFA — "KO'RGAZMA KUNI"</h3>
+      <p style="color:#ffe580;">Bu — barcha o'rganganlaringizni namoyish qilish kuni!</p>
+      <ul class="task-steps">
+        <li data-step="1" style="color:#fff9e0;">Bitiruv loyihasini to'liq ma'lumotlaringiz bilan to'ldiring</li>
+        <li data-step="2" style="color:#fff9e0;">GitHub Pages ga final saytingizni joylang</li>
+        <li data-step="3" style="color:#fff9e0;">Sayt havolasini telefoningizda oching va skrinshotini oling</li>
+        <li data-step="4" style="color:#fff9e0;">Sayt havolasini oila va do'stlaringizga yuboring</li>
+        <li data-step="5" style="color:#fff9e0;">Instagram bio ga sayt havolangizni qo'ying</li>
+        <li data-step="6" style="color:#fff9e0;">Sertifikat olish uchun ustozingizga ko'rsating!</li>
+      </ul>
+      <div class="reward-zone" style="background:rgba(255,215,0,0.1);border:2px solid rgba(255,215,0,0.5);color:#ffd700;padding:24px;">
+        <div class="stars-display">🌟 🌟 🌟 🌟 🌟</div>
+        <p style="font-size:20px;font-weight:900;margin-bottom:8px;">TABRIKLAYMAN, DASTURCHI!</p>
+        <p style="font-size:15px;line-height:1.9;">3 oy oldin siz HTML nima ekanini bilmas edingiz.<br>Bugun esa siz Internet sayt egasisiz!<br><strong style="color:#ffd700;">Keyingi qadam: React.js!</strong></p>
+      </div>
+      <button class="complete-btn" onclick="completeLesson(14);bitiruvKayfiyat();" style="background:linear-gradient(135deg,#b8860b,#ffd700,#b8860b);color:#0a0800;font-size:18px;font-weight:900;padding:16px 40px;">🎓 MEN — DASTURCHI! +500 XP</button>
+    </div>
+  </div>
+  <div class="lesson-nav">
+    <button class="nav-btn nav-prev" onclick="showLesson(13)">← 13-Dars</button>
+  </div>
+</section>
+
+</main>
+
+<!-- CELEBRATION MODAL -->
+<div class="celebration" id="celebration">
+  <div class="confetti-wrap" id="confetti"></div>
+  <div class="celebration-box">
+    <div style="font-size:60px;margin-bottom:16px;">🎉</div>
+    <h2 id="cel-title" style="color:#ffd700;">Ajoyib!</h2>
+    <p id="cel-msg">Darsni muvaffaqiyatli yakunladingiz!</p>
+    <div style="font-size:24px;margin:16px 0;" id="cel-stars">⭐ ⭐ ⭐</div>
+    <div style="font-size:20px;font-weight:900;color:#ff6b35;" id="cel-xp">+100 XP</div>
+    <button onclick="closeCelebration()" style="margin-top:20px;padding:12px 32px;background:linear-gradient(135deg,#ff6b35,#f7931e);border:none;border-radius:30px;color:white;font-family:'Nunito',sans-serif;font-size:16px;font-weight:900;cursor:pointer;">🚀 Davom Etish!</button>
+  </div>
+</div>
+
+<script>
+// =================== ASOSIY FUNKSIYALAR ===================
+
+let completedLessons = JSON.parse(localStorage.getItem('completedLessons') || '[]');
+let currentLesson = 1;
+
+// Sahifa yuklanganda holatni tiklash
+window.onload = function() {
+  updateProgress();
+  completedLessons.forEach(function(n) {
+    var btn = document.getElementById('lb' + n);
+    if (btn) {
+      btn.classList.add('done');
+      btn.querySelector('.num').textContent = '✓';
+    }
+  });
+  // 1-darsni avtomatik ishlatish
+  runCode(1);
+};
+
+// Darsni ko'rsatish
+function showLesson(n) {
+  // Barcha darslarni yashirish
+  for (var i = 1; i <= 14; i++) {
+    var page = document.getElementById('lesson' + i);
+    var btn = document.getElementById('lb' + i);
+    if (page) page.classList.remove('active');
+    if (btn) btn.classList.remove('active');
+  }
+  // Tanlangan darsni ko'rsatish
+  var targetPage = document.getElementById('lesson' + n);
+  var targetBtn = document.getElementById('lb' + n);
+  if (targetPage) {
+    targetPage.classList.add('active');
+    targetPage.scrollTop = 0;
+  }
+  if (targetBtn) targetBtn.classList.add('active');
+  currentLesson = n;
+  // Asosiy sahifani tepaga scroll qilish
+  window.scrollTo(0, 0);
+  document.getElementById('main').scrollTop = 0;
+  // Kodni avtomatik ishlatish
+  setTimeout(function() { runCode(n); }, 100);
+}
+
+// Kodni iframe da ishlatish
+function runCode(n) {
+  var textarea = document.getElementById('editor' + n);
+  var iframe = document.getElementById('preview' + n);
+  if (!textarea || !iframe) return;
+  var code = textarea.value;
+  var doc = iframe.contentDocument || iframe.contentWindow.document;
+  doc.open();
+  doc.write(code);
+  doc.close();
+}
+
+// Darsni yakunlash
+function completeLesson(n) {
+  if (completedLessons.indexOf(n) === -1) {
+    completedLessons.push(n);
+    localStorage.setItem('completedLessons', JSON.stringify(completedLessons));
+  }
+  var btn = document.getElementById('lb' + n);
+  if (btn) {
+    btn.classList.add('done');
+    btn.querySelector('.num').textContent = '✓';
+  }
+  updateProgress();
+  showCelebration(n);
+}
+
+// Progressni yangilash
+function updateProgress() {
+  var pct = Math.round((completedLessons.length / 14) * 100);
+  var fill = document.getElementById('prog-fill');
+  var pctEl = document.getElementById('prog-pct');
+  if (fill) fill.style.width = pct + '%';
+  if (pctEl) pctEl.textContent = pct + '%';
+}
+
+// Selebratsiya ko'rsatish
+function showCelebration(n) {
+  var titles = {
+    1:'Birinchi Dars Yakunlandi! 🎉',
+    2:'Kosmik Missiya Bajarildi! 🚀',
+    3:'Sehringiz Ishladi! 🔮',
+    4:'Portal Ochildi! ⚡',
+    5:'1-Oy Yakunlandi! 🌸',
+    6:'Sheriff Mamnun! 🤠',
+    7:'Inventar To\'ldirildi! 🎮',
+    8:'Svetofor Yashil! 🚦',
+    9:'Xameleon O\'rnashdi! 🦎',
+    10:'2-Oy Yakunlandi! 🤖',
+    11:'Loyiha Tayyor! 📐',
+    12:'Saroy Qurildi! 🏰',
+    13:'Koinotga Uchildi! 🛸',
+    14:'SIZ — DASTURCHI! 🎓'
+  };
+  var xpMap = {1:100,2:100,3:100,4:100,5:200,6:100,7:100,8:100,9:100,10:200,11:100,12:150,13:150,14:500};
+  var title = document.getElementById('cel-title');
+  var msg = document.getElementById('cel-msg');
+  var xp = document.getElementById('cel-xp');
+  var stars = document.getElementById('cel-stars');
+  if (title) title.textContent = titles[n] || 'Ajoyib!';
+  if (msg) msg.textContent = n + '-dars muvaffaqiyatli yakunlandi!';
+  if (xp) xp.textContent = '+' + (xpMap[n] || 100) + ' XP';
+  if (stars) {
+    var s = n === 14 ? '🌟 🌟 🌟 🌟 🌟' : (n === 5 || n === 10 ? '⭐ ⭐ ⭐ ⭐' : '⭐ ⭐ ⭐');
+    stars.textContent = s;
+  }
+  // Konfetti yaratish
+  createConfetti();
+  var cel = document.getElementById('celebration');
+  if (cel) cel.classList.add('show');
+}
+
+// Konfetti yaratish
+function createConfetti() {
+  var wrap = document.getElementById('confetti');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+  var colors = ['#ff6b35','#f7931e','#ffd700','#00b4ff','#da70d6','#7fff00','#ff69b4'];
+  for (var i = 0; i < 30; i++) {
+    var piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.top = '-10px';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDelay = Math.random() * 1.5 + 's';
+    piece.style.animationDuration = (1.5 + Math.random()) + 's';
+    wrap.appendChild(piece);
+  }
+}
+
+// Selebratsiyani yopish
+function closeCelebration() {
+  var cel = document.getElementById('celebration');
+  if (cel) cel.classList.remove('show');
+  // Keyingi darsga o'tish
+  if (currentLesson < 14) {
+    setTimeout(function() { showLesson(currentLesson + 1); }, 300);
+  }
+}
+
+// 14-dars uchun maxsus effekt
+function bitiruvKayfiyat() {
+  // Konfetti ko'proq
+  var wrap = document.getElementById('confetti');
+  if (!wrap) return;
+  var colors = ['#ffd700','#ff6b35','#c084fc','#00b4ff','#7fff00','#ff69b4'];
+  for (var i = 0; i < 50; i++) {
+    var piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.top = '-10px';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.width = (8 + Math.random() * 8) + 'px';
+    piece.style.height = (8 + Math.random() * 8) + 'px';
+    piece.style.animationDelay = Math.random() * 2 + 's';
+    piece.style.animationDuration = (1.5 + Math.random() * 1.5) + 's';
+    wrap.appendChild(piece);
+  }
+}
+</script>
+</body>
+</html>
